@@ -213,6 +213,35 @@ details.more summary::-webkit-details-marker{display:none}
 .lvl .bar{margin-top:8px}
 .lvl .sx{text-align:right}
 .lvl .sx b{font-size:26px;color:var(--wine)}
+/* routine & library */
+.rt{display:grid;gap:6px}
+.rt label{display:grid;grid-template-columns:48px minmax(0,1fr);align-items:center;gap:10px;font-size:13px;color:var(--mut)}
+.rt label.on{color:var(--wine);font-weight:500}
+.rt select{min-height:40px;font-size:15px}
+.rtopt{display:flex;flex-wrap:wrap;gap:10px 16px;align-items:center;margin-top:12px;font-size:14px}
+.rtopt label{display:flex;align-items:center;gap:8px}
+.rtopt input[type=time]{width:auto}
+.rtopt input[type=checkbox]{width:20px;height:20px}
+.lib{display:grid;grid-template-columns:repeat(auto-fill,minmax(210px,1fr));gap:10px}
+.wo{border:1px solid var(--line);border-radius:16px;padding:14px;display:flex;flex-direction:column;gap:6px;background:var(--panel);transition:border-color .3s var(--e),box-shadow .3s var(--e),transform .3s var(--e)}
+.wo:hover{border-color:#d8cfc2;box-shadow:0 10px 26px rgba(28,37,65,.08);transform:translateY(-2px)}
+.wo b{font:500 17px Jost,sans-serif;color:var(--navy)}
+.wo .meta{font-size:12px;color:var(--wine)}
+.wo p{margin:0;font-size:13px;color:var(--mut)}
+.wo details summary{font-size:12px;color:var(--mut);cursor:pointer}
+.wo ol{margin:6px 0 0;padding-left:18px;font-size:13px;display:grid;gap:2px}
+.wo .go{margin-top:auto;align-self:flex-start;min-height:36px;font-size:13px;padding:0 16px}
+#play{width:min(460px,calc(100vw - 24px))}
+#play .pin{padding:26px;display:grid;gap:14px;text-align:center}
+#play .pex{font:500 28px/1.15 Jost,sans-serif;color:var(--navy)}
+#play .pset{color:var(--wine);font-weight:500}
+#play .ptarget{font:500 46px/1 Jost,sans-serif;color:var(--navy)}
+#play .ptimer{font:500 64px/1 Jost,sans-serif;color:var(--wine);font-variant-numeric:tabular-nums}
+#play .pnext{font-size:13px;color:var(--mut)}
+#play .pdots{display:flex;gap:4px;justify-content:center;flex-wrap:wrap}
+#play .pdots i{width:8px;height:8px;border-radius:50%;background:var(--line);transition:background-color .3s var(--e)}
+#play .pdots i.d{background:var(--wine)}
+#play .pacts{display:flex;gap:8px;justify-content:center;flex-wrap:wrap}
 /* journal */
 .jwrap{max-width:760px;display:grid;gap:16px}
 .prio{display:grid;gap:8px}
@@ -336,22 +365,30 @@ dialog.closing::backdrop{animation:fade .22s ease-in reverse forwards}
       <div class="stats" id="wStats"></div>
       <div class="week" id="wWeek"></div>
       <div class="card plancard" style="margin-bottom:16px">
-        <h2><span id="plName">Today's plan</span> <small id="plDay"></small></h2>
+        <h2><span id="plName">Today's workout</span> <small id="plDay"></small></h2>
         <div class="focus" id="plFocus"></div>
         <div class="pl" id="plList"></div>
-        <button class="btn" id="plUse" type="button">Use this plan</button>
-        <details class="more"><summary>See the whole week and tips</summary>
-          <div class="wkplan" id="wkPlan"></div>
+        <div class="acts" style="justify-content:flex-start"><button class="btn" id="plStart" type="button">Start workout</button><button class="ghost" id="plUse" type="button">Fill in the log</button></div>
+      </div>
+      <div class="card" style="margin-bottom:16px">
+        <h2>Your routine <small>One workout a day</small></h2>
+        <div class="rt" id="rtDays"></div>
+        <div class="rtopt">
+          <label>Time <input type="time" class="in2" id="rtTime"></label>
+          <label><input type="checkbox" id="rtShow"> Show on my schedule</label>
+        </div>
+        <details class="more"><summary>Tips for getting stronger at home</summary>
           <ul class="tips">
+            <li>Warm up for 2–3 minutes first: jumping jacks, arm circles, leg swings.</li>
             <li>Stop each set 1–2 reps before failure. Good form beats extra reps.</li>
             <li>When you hit the top of the rep range on every set, make it harder: add 2 reps, slow the lowering to 3 seconds, or move to a harder version.</li>
             <li>Push-up ladder: knee, normal, feet on bed (decline), diamond, archer.</li>
             <li>Once you can do 20 clean push-ups, wear a backpack with books in it and log the weight in kg.</li>
-            <li>For table rows, use a heavy, sturdy table and test it first. A door-frame row works too.</li>
-            <li>Rest 60–90 s between sets. Warm up with 2 minutes of jumping jacks and arm circles.</li>
+            <li>For table rows, use a heavy, sturdy table and test it first. A towel looped round a closed door handle works too.</li>
           </ul>
         </details>
       </div>
+      <div class="card" style="margin-bottom:16px"><h2>Workout library <small>At home, no equipment</small></h2><div class="lib" id="lib"></div></div>
       <div class="card" style="margin-bottom:16px"><h2>Best sets</h2><div class="pbs" id="pbs"></div></div>
       <div class="card"><h2>History <small id="wCount"></small></h2><ul class="wl" id="wList"></ul></div>
     </div>
@@ -466,6 +503,16 @@ dialog.closing::backdrop{animation:fade .22s ease-in reverse forwards}
     </div>
   </form>
 </dialog>
+<dialog id="play" aria-label="Workout player"><div class="pin">
+  <div class="pdots" id="pDots"></div>
+  <div class="chip" id="pName"></div>
+  <div class="pex" id="pEx"></div>
+  <div class="pset" id="pSet"></div>
+  <div id="pBig"></div>
+  <div class="pnext" id="pNext"></div>
+  <div class="pacts" id="pActs"></div>
+  <button class="ghost" id="pQuit" type="button" style="justify-self:center">End workout</button>
+</div></dialog>
 <div class="toast" id="toast" hidden><span id="toastMsg"></span><button id="toastUndo">Undo</button></div>
 
 <script>
@@ -519,7 +566,7 @@ function renderHead(){
 }
 function renderToday(){
   const todayS=ymd(new Date());
-  const list=dayItems(view);
+  const list=dayItems(view);const rb=routineBlock(view);if(rb)list.push(rb);
   const blocks=list.filter(i=>i.kind==='block'&&i.start).sort((a,b)=>mins(a.start)-mins(b.start));
   const tasks=list.filter(i=>i.kind!=='block'||!i.start).sort((a,b)=>(isDone(a,view)-isDone(b,view))||((mins(a.start)??9999)-(mins(b.start)??9999))||(a.created>b.created?1:-1));
   const done=list.filter(i=>isDone(i,view)).length;
@@ -565,7 +612,7 @@ function toggle(id){
 }
 $('tl').addEventListener('click',e=>{
   const blk=e.target.closest('.blk');
-  if(blk){if(e.target.matches('input'))toggle(blk.dataset.id);else openForm(items.get(blk.dataset.id));return}
+  if(blk){if(blk.dataset.id.startsWith('routine-')){e.preventDefault();show('workouts');return}if(e.target.matches('input'))toggle(blk.dataset.id);else openForm(items.get(blk.dataset.id));return}
   const hr=e.target.closest('.hr');
   if(hr){const h=+hr.dataset.h;openForm(null,{kind:'block',start:pad(h)+':00',end:h+1>23?'23:59':pad(h+1)+':00'})}
 });
@@ -642,28 +689,73 @@ $('wf').addEventListener('submit',e=>{
   workouts=workouts.filter(x=>x.id!==w.id);workouts.push(w);saveW();
   const was=!!wEdit;resetW();vt(renderW);toast(was?'Workout updated':'Workout saved',null);
 });
-const PLAN=[
-  {dow:1,name:'Push day',focus:'Chest, shoulders, triceps',ex:[['Push-up',4,'8–15'],['Decline push-up (feet on bed)',3,'6–12'],['Pike push-up',3,'6–10'],['Diamond push-up',3,'5–10'],['Chair dip',3,'10–15'],['Plank shoulder tap',3,'20']]},
-  {dow:2,name:'Legs + Abs A',focus:'Quads, glutes, core',ex:[['Bodyweight squat',3,'20'],['Reverse lunge',3,'10 / leg'],['Glute bridge',3,'15'],['Calf raise',3,'20'],['Crunch',3,'15'],['Plank',3,'40 s']]},
-  {dow:3,name:'Rest',focus:'20–30 min walk and a stretch',ex:[]},
-  {dow:4,name:'Pull day',focus:'Back, biceps',ex:[['Table row (sturdy table)',4,'6–12'],['Backpack row',3,'10–12'],['Backpack biceps curl',3,'12–15'],['Reverse snow angel',3,'12'],['Superman hold',3,'30 s'],['Wide push-up',3,'10–15']]},
-  {dow:5,name:'Legs + Abs B',focus:'Legs, glutes, core',ex:[['Bulgarian split squat (foot on chair)',3,'8–12 / leg'],['Single-leg glute bridge',3,'10 / leg'],['Wall sit',3,'40 s'],['Lying leg raise',3,'12'],['Bicycle crunch',3,'20'],['Side plank',3,'30 s / side']]},
-  {dow:6,name:'Bonus (optional)',focus:'Push-up challenge and abs',ex:[['Push-up',3,'max − 2'],['Mountain climber',3,'30 s'],['Hollow hold',3,'20 s']]},
-  {dow:0,name:'Rest',focus:'Recover and sleep 8 hours',ex:[]}];
-const planFor=d=>PLAN.find(p=>p.dow===parse(d).getDay());
+const LIB=[
+  {id:'full',name:'Full Body Foundations',mins:30,level:'Beginner',rest:60,focus:'Everything, a great all-rounder',ex:[['Push-up',3,'10–15'],['Bodyweight squat',3,'20'],['Glute bridge',3,'15'],['Superman',3,'12'],['Plank',3,'40 s'],['Jumping jacks',3,'45 s']]},
+  {id:'push',name:'Push Power',mins:35,level:'Intermediate',rest:75,focus:'Chest, shoulders, triceps',ex:[['Push-up',4,'12–15'],['Pike push-up',3,'8–10'],['Decline push-up (feet on bed)',3,'10'],['Diamond push-up',3,'8–10'],['Chair dip',3,'12–15'],['Plank shoulder tap',3,'20']]},
+  {id:'pull',name:'Pull & Posture',mins:35,level:'Intermediate',rest:75,focus:'Back, biceps, posture',ex:[['Table row (sturdy table)',4,'8–12'],['Towel door row',3,'10–12'],['Reverse snow angel',3,'12'],['Superman hold',3,'30 s'],['Backpack biceps curl',3,'12–15'],['Dead bug',3,'10 / side']]},
+  {id:'legs',name:'Legs & Glutes',mins:35,level:'Intermediate',rest:75,focus:'Quads, glutes, calves',ex:[['Bodyweight squat',4,'20'],['Bulgarian split squat (foot on chair)',3,'10 / leg'],['Reverse lunge',3,'12 / leg'],['Single-leg glute bridge',3,'12 / leg'],['Wall sit',3,'45 s'],['Calf raise',3,'25']]},
+  {id:'core',name:'Core Crusher',mins:25,level:'All levels',rest:45,focus:'Abs and obliques',ex:[['Hollow hold',3,'25 s'],['Lying leg raise',3,'12'],['Bicycle crunch',3,'20'],['Side plank',3,'30 s / side'],['Mountain climber',3,'30 s'],['Plank',3,'45 s']]},
+  {id:'hiit',name:'HIIT Burn',mins:20,level:'Hard',rest:30,focus:'Fitness and fat burn',ex:[['Burpee',4,'10'],['Jump squat',4,'15'],['High knees',4,'30 s'],['Push-up',4,'10'],['Skater jump',4,'20'],['Mountain climber',4,'30 s']]}];
+const libById=id=>LIB.find(w=>w.id===id);
+const RDEF={days:{1:'push',2:'legs',3:'core',4:'pull',5:'full',6:'hiit',0:'rest'},time:'18:00',show:true};
+let routine=load('ritual.routine.v1',null);if(!routine||typeof routine!=='object')routine=structuredClone(RDEF);routine.days={...RDEF.days,...(routine.days||{})};
+const saveR=()=>store('ritual.routine.v1',routine);
+const routineFor=d=>libById(routine.days[parse(d).getDay()]);
+const DN=['Sun','Mon','Tue','Wed','Thu','Fri','Sat'];
+function routineBlock(d){const w=routineFor(d);if(!w||!routine.show||!routine.time)return null;const a=mins(routine.time),z=Math.min(a+w.mins,1439);
+  return {id:'routine-'+d,kind:'block',title:'Workout: '+w.name,start:routine.time,end:pad(Math.floor(z/60))+':'+pad(z%60),cat:'health',done:workouts.some(x=>x.date===d),routine:true}}
 function renderPlan(){
-  const p=planFor(view);$('plName').textContent=p.name;$('plDay').textContent=parse(view).toLocaleDateString(undefined,{weekday:'long'})+"'s plan";$('plFocus').textContent=p.focus;
-  $('plList').innerHTML=p.ex.map(e=>`<div><span>${esc(e[0])}</span><span>${e[1]} × ${esc(e[2])}</span></div>`).join('');
-  $('plUse').hidden=!p.ex.length;
+  const w=routineFor(view),dn=parse(view).toLocaleDateString(undefined,{weekday:'long'});
+  $('plDay').textContent=dn+"'s routine";
+  if(w){$('plName').textContent=w.name;$('plFocus').textContent=w.mins+' min · '+w.level+' · '+w.focus;$('plList').innerHTML=w.ex.map(e=>`<div><span>${esc(e[0])}</span><span>${e[1]} × ${esc(e[2])}</span></div>`).join('')}
+  else{$('plName').textContent='Rest day';$('plFocus').textContent='Recover: go for a 20–30 minute walk and stretch.';$('plList').innerHTML=''}
+  $('plStart').hidden=$('plUse').hidden=!w;
   const wd=parse(view).getDay();
-  $('wkPlan').innerHTML=[1,2,3,4,5,6,0].map(d=>{const q=PLAN.find(x=>x.dow===d);return `<div class="${d===wd?'on':''}"><b>${['Sun','Mon','Tue','Wed','Thu','Fri','Sat'][d]} · ${esc(q.name)}</b>${esc(q.focus)}</div>`}).join('');
+  $('rtDays').innerHTML=[1,2,3,4,5,6,0].map(d=>`<label class="${d===wd?'on':''}">${DN[d]}<select class="in2" data-d="${d}"><option value="rest">Rest day</option>${LIB.map(x=>`<option value="${x.id}" ${routine.days[d]===x.id?'selected':''}>${esc(x.name)}</option>`).join('')}</select></label>`).join('');
+  $('rtTime').value=routine.time||'';$('rtShow').checked=!!routine.show;
+  $('lib').innerHTML=LIB.map(x=>`<div class="wo"><b>${esc(x.name)}</b><span class="meta">${x.mins} min · ${x.level}</span><p>${esc(x.focus)}</p><details><summary>${x.ex.length} exercises</summary><ol>${x.ex.map(e=>`<li>${esc(e[0])} · ${e[1]} × ${esc(e[2])}</li>`).join('')}</ol></details><button class="btn go" data-go="${x.id}">Start</button></div>`).join('');
   const best={};for(const w of workouts)for(const x of w.ex||[]){if(!x.n)continue;const k=x.n.toLowerCase(),b=best[k],sc=(x.w||0)*1000+(x.r||0);if(!b||sc>b.sc)best[k]={n:x.n,sc,x,d:w.date}}
   const pb=Object.values(best).sort((a,b)=>a.d<b.d?1:-1).slice(0,8);
   $('pbs').innerHTML=pb.length?pb.map(b=>`<div><span>${esc(b.n)}</span><span>${b.x.w?b.x.w+' kg × ':''}${b.x.r||'?'} reps</span></div>`).join(''):'<p class="empty">Log reps or weights and your best set for each exercise shows here.</p>';
 }
-$('plUse').onclick=()=>{const p=planFor(view);if(!p.ex.length)return;resetW();$('wType').value='Strength';$('wName').value=p.name;$('wMins').value=35;$('exRows').innerHTML='';
-  p.ex.forEach(e=>{const r=exRow({n:e[0],s:e[1]});r.querySelectorAll('input')[2].placeholder=e[2].replace(/[^0-9–]/g,'')||'reps'});
-  document.querySelector('#v-workouts .wgrid>.card').scrollIntoView({behavior:calm.matches?'instant':'smooth',block:'start'});$('wName').focus()};
+$('rtDays').addEventListener('change',e=>{const d=e.target.dataset.d;if(d==null)return;const v=e.target.value;if(v==='rest')routine.days[d]='rest';else routine.days[d]=v;saveR();renderPlan();renderToday()});
+$('rtTime').addEventListener('change',e=>{routine.time=e.target.value;saveR();renderToday()});
+$('rtShow').addEventListener('change',e=>{routine.show=e.target.checked;saveR();renderToday()});
+function fillFrom(w){resetW();$('wType').value='Strength';$('wName').value=w.name;$('wMins').value=w.mins;$('exRows').innerHTML='';
+  w.ex.forEach(e=>{const r=exRow({n:e[0],s:e[1]});r.querySelectorAll('input')[2].placeholder=e[2].replace(/[^0-9–]/g,'')||'reps'})}
+$('plUse').onclick=()=>{const w=routineFor(view);if(!w)return;fillFrom(w);document.querySelector('#v-workouts .wgrid>.card').scrollIntoView({behavior:calm.matches?'instant':'smooth',block:'start'});$('wName').focus()};
+$('plStart').onclick=()=>{const w=routineFor(view);if(w)startPlay(w)};
+$('lib').addEventListener('click',e=>{const id=e.target.dataset.go;if(id)startPlay(libById(id))});
+
+/* guided player */
+let P=null,ptick=null;
+const pn=t=>{const m=String(t).match(/\d+/);return m?+m[0]:0};
+function startPlay(w){P={w,i:0,set:1,rest:0,start:Date.now(),done:w.ex.map(()=>0)};$('play').showModal();drawPlay()}
+function drawPlay(){
+  const w=P.w,e=w.ex[P.i],total=w.ex.reduce((a,x)=>a+x[1],0),doneSets=P.done.reduce((a,b)=>a+b,0);
+  $('pDots').innerHTML=Array.from({length:total},(_,k)=>`<i class="${k<doneSets?'d':''}"></i>`).join('');
+  $('pName').textContent=w.name+' · exercise '+(P.i+1)+' of '+w.ex.length;
+  $('pEx').textContent=e[0];
+  if(P.rest>0){$('pSet').textContent='Rest';$('pBig').innerHTML=`<div class="ptimer">${P.rest}</div>`;
+    const nx=P.set>e[1]?w.ex[P.i+1]:e;$('pNext').textContent=nx?'Next: '+nx[0]+(P.set>e[1]?'':' · set '+P.set+' of '+e[1]):'';
+    $('pActs').innerHTML='<button class="ghost" data-a="add">+15 s</button><button class="btn" data-a="skip">Skip rest</button>'}
+  else{$('pSet').textContent='Set '+P.set+' of '+e[1];$('pBig').innerHTML=`<div class="ptarget">${esc(e[2])}</div>`;
+    const nx=P.set<e[1]?'Then rest '+w.rest+' s':w.ex[P.i+1]?'Next exercise: '+w.ex[P.i+1][0]:'Last set of the workout';$('pNext').textContent=nx;
+    $('pActs').innerHTML='<button class="btn" data-a="done">Done set</button>'}
+  $('pActs').querySelector('.btn')?.focus({preventScroll:true});
+}
+function nextStep(){const e=P.w.ex[P.i];if(P.set>e[1]){P.i++;P.set=1}if(P.i>=P.w.ex.length)return finishPlay();drawPlay()}
+function restTick(){clearInterval(ptick);ptick=setInterval(()=>{if(!P)return clearInterval(ptick);P.rest--;if(P.rest<=0){P.rest=0;clearInterval(ptick);try{navigator.vibrate?.(200)}catch{}nextStep()}else drawPlay()},1000)}
+$('pActs').addEventListener('click',e=>{const a=e.target.dataset.a;if(!a||!P)return;
+  if(a==='done'){P.done[P.i]++;P.set++;const last=P.i===P.w.ex.length-1&&P.set>P.w.ex[P.i][1];if(last)return finishPlay();P.rest=P.w.rest;drawPlay();restTick()}
+  else if(a==='skip'){P.rest=0;clearInterval(ptick);nextStep()}
+  else if(a==='add'){P.rest+=15;drawPlay()}});
+function finishPlay(){clearInterval(ptick);const w=P.w,m=Math.max(1,Math.round((Date.now()-P.start)/60000));
+  const ex=w.ex.map((e,k)=>({n:e[0],s:P.done[k],r:/s\b/.test(e[2])?0:pn(e[2]),w:0})).filter(x=>x.s);
+  if(ex.length){workouts.push({id:uid(),date:view,created:Date.now(),type:'Strength',name:w.name,mins:m,ex,note:'Guided workout'});saveW()}
+  P=null;$('play').close();stagger=true;renderW();renderToday();renderH();toast(ex.length?'Workout logged. Nice work!':'Workout ended',null)}
+$('pQuit').onclick=()=>{if(!P)return;if(P.done.some(Boolean))finishPlay();else{clearInterval(ptick);P=null;$('play').close()}};
+$('play').addEventListener('cancel',e=>{e.preventDefault();$('pQuit').click()});
 function streakOf(set,end){let n=0,d=end;if(!set.has(d))d=addDays(d,-1);while(set.has(d)){n++;d=addDays(d,-1)}return n}
 function weekStart(s){const d=parse(s);const k=(d.getDay()+6)%7;d.setDate(d.getDate()-k);return ymd(d)}
 function renderW(){
@@ -835,7 +927,7 @@ addEventListener('keydown',e=>{
 });
 
 /* ---------- backup / restore ---------- */
-$('bk').onclick=()=>{const data={app:'ritual',v:3,items:[...items.values()],workouts,habits,journal,body,profile};const blob=new Blob([JSON.stringify(data,null,1)],{type:'application/json'});const a=document.createElement('a');a.href=URL.createObjectURL(blob);a.download='ritual-backup-'+ymd(new Date())+'.json';a.click();setTimeout(()=>URL.revokeObjectURL(a.href),5000)};
+$('bk').onclick=()=>{const data={app:'ritual',v:4,items:[...items.values()],workouts,habits,journal,body,profile,routine};const blob=new Blob([JSON.stringify(data,null,1)],{type:'application/json'});const a=document.createElement('a');a.href=URL.createObjectURL(blob);a.download='ritual-backup-'+ymd(new Date())+'.json';a.click();setTimeout(()=>URL.revokeObjectURL(a.href),5000)};
 $('rs').onclick=()=>$('rsf').click();
 $('rsf').onchange=async e=>{const f=e.target.files[0];if(!f)return;try{let d=JSON.parse(await f.text());if(Array.isArray(d))d={items:d};if(!d||typeof d!=='object')throw 0;let n=0;
   for(const it of d.items||[])if(it&&it.id&&it.title){items.set(it.id,it);n++}
@@ -844,6 +936,7 @@ $('rsf').onchange=async e=>{const f=e.target.files[0];if(!f)return;try{let d=JSO
   if(d.journal&&typeof d.journal==='object')for(const[k,v]of Object.entries(d.journal))if(/^\d{4}-\d\d-\d\d$/.test(k)&&v&&typeof v==='object'){journal[k]=v;n++}
   if(d.body&&typeof d.body==='object')for(const[k,v]of Object.entries(d.body))if(/^\d{4}-\d\d-\d\d$/.test(k)&&v&&typeof v==='object'){body[k]={...(body[k]||{}),...v};n++}
   if(d.profile&&typeof d.profile==='object'){for(const k of Object.keys(PDEF))if(d.profile[k]!==undefined)profile[k]=numv(d.profile[k]);n++}
+  if(d.routine&&typeof d.routine==='object'&&d.routine.days){routine={...RDEF,...d.routine,days:{...RDEF.days,...d.routine.days}};saveR()}
   saveB();saveP();
   saveItems();saveW();saveH();saveJ();stagger=true;renderAll();$('status').textContent='Restored '+n+' entries.'}catch{$('status').textContent='That file is not a Ritual backup.'}e.target.value=''};
 
