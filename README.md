@@ -1,3 +1,3 @@
-# Day Planner
+# Ritual
 
-A daily planner app: an hour-by-hour schedule and a to-do list. Installable on PC, Mac, iPhone and Android, works offline, and keeps your plans on your own device.
+Your everyday app: an hour-by-hour schedule and to-do list, workout log, habit tracker and daily journal. Installable on PC, Mac, iPhone and Android, works offline, and keeps everything on your own device.

@@ -1,12 +1,12 @@
 {
-  "name": "Day Planner",
-  "short_name": "Day Planner",
-  "description": "Plan your day: an hour-by-hour schedule and a to-do list.",
+  "name": "Ritual",
+  "short_name": "Ritual",
+  "description": "Your everyday app: schedule, to-dos, workouts, habits and journal.",
   "start_url": "./",
   "scope": "./",
   "display": "standalone",
-  "background_color": "#0d0d0c",
-  "theme_color": "#0d0d0c",
+  "background_color": "#fbf9f6",
+  "theme_color": "#fbf9f6",
   "icons": [
     {"src": "icon-192.png", "sizes": "192x192", "type": "image/png"},
     {"src": "icon-512.png", "sizes": "512x512", "type": "image/png"},
