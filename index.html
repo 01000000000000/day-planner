@@ -964,7 +964,11 @@ $('status').textContent='Saved on this device.';
 resetW();
 show(SECS.includes(location.hash.slice(1))?location.hash.slice(1):'today');
 renderAll();
-if('serviceWorker' in navigator)navigator.serviceWorker.register('sw.js').catch(()=>{});
+if('serviceWorker' in navigator){
+  const had=!!navigator.serviceWorker.controller;let reloaded=false;
+  navigator.serviceWorker.register('sw.js',{updateViaCache:'none'}).then(reg=>{reg.update();addEventListener('visibilitychange',()=>{if(document.visibilityState==='visible')reg.update().catch(()=>{})});setInterval(()=>reg.update().catch(()=>{}),30*60000)}).catch(()=>{});
+  navigator.serviceWorker.addEventListener('controllerchange',()=>{if(!had||reloaded)return;reloaded=true;if($('dlg').open||$('play').open||document.activeElement?.matches('input,textarea'))toast('Ritual was updated. Reopen the app to see what\'s new.',null);else location.reload()});
+}
 }
 </script>
 </body>
