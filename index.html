@@ -64,7 +64,7 @@ h2 small{font:400 12px Inter,sans-serif;color:var(--mut)}
 .tiny:hover{border-color:var(--wine)}
 
 /* today */
-#v-today{display:grid;grid-template-columns:minmax(0,1.7fr) minmax(280px,1fr);grid-template-rows:minmax(0,1fr);gap:clamp(16px,3vw,36px);overflow:hidden}
+#v-today{display:grid;grid-template-columns:minmax(0,1.7fr) minmax(280px,1fr);grid-template-rows:auto minmax(0,1fr);row-gap:14px;gap:clamp(16px,3vw,36px);overflow:hidden}
 #v-today[hidden]{display:none}
 #v-today section,#v-today aside{min-height:0;display:flex;flex-direction:column}
 #v-today .card{flex:1;min-height:0;display:flex;flex-direction:column}
@@ -242,6 +242,13 @@ details.more summary::-webkit-details-marker{display:none}
 #play .pdots i{width:8px;height:8px;border-radius:50%;background:var(--line);transition:background-color .3s var(--e)}
 #play .pdots i.d{background:var(--wine)}
 #play .pacts{display:flex;gap:8px;justify-content:center;flex-wrap:wrap}
+/* plan ahead */
+.daybar{grid-column:1/-1;display:flex;flex-wrap:wrap;align-items:center;gap:10px 16px}
+.daybar .pills{margin:0;width:300px;--n:2}
+.daybar .pills.none::before{opacity:0}
+.daybar p{margin:0;font-size:14px;color:var(--mut);flex:1;min-width:200px}
+.daybar p b{color:var(--wine);font-weight:500}
+.daybar .tiny{min-height:36px;font-size:13px}
 /* journal */
 .jwrap{max-width:760px;display:grid;gap:16px}
 .prio{display:grid;gap:8px}
@@ -287,7 +294,8 @@ dialog.closing::backdrop{animation:fade .22s ease-in reverse forwards}
 ::view-transition-old(root),::view-transition-new(root){animation-duration:.25s}
 
 @media(max-width:820px){
-  #v-today{grid-template-columns:minmax(0,1fr);grid-template-rows:auto minmax(0,1fr)}
+  #v-today{grid-template-columns:minmax(0,1fr);grid-template-rows:auto auto minmax(0,1fr);row-gap:10px}
+  .daybar .pills{width:100%}
   .tabs{display:flex;--n:2;margin:0 0 10px}
   body[data-tab=schedule] #v-today aside,body[data-tab=todo] #v-today section{display:none}
   #v-today section>h2{display:none}
@@ -324,7 +332,12 @@ dialog.closing::backdrop{animation:fade .22s ease-in reverse forwards}
 
 <div class="views">
 <div class="view" id="v-today">
-  <div class="pills tabs" id="tabs" style="grid-column:1/-1"><button id="tabS" aria-pressed="true">Schedule</button><button id="tabT" aria-pressed="false">To do</button></div>
+  <div class="daybar">
+    <div class="pills" id="dayPick"><button id="dToday" aria-pressed="true">Today</button><button id="dTom" aria-pressed="false">Plan tomorrow</button></div>
+    <p id="aheadMsg"></p>
+    <button class="tiny" id="copyDay" hidden>Copy today's plan</button>
+  </div>
+  <div class="pills tabs" id="tabs" style="grid-column:1/-1;margin:0"><button id="tabS" aria-pressed="true">Schedule</button><button id="tabT" aria-pressed="false">To do</button></div>
   <section>
     <h2>Schedule <small>Click an hour to add a block</small></h2>
     <div class="tlwrap" id="tlw"><div class="tl" id="tl"></div></div>
@@ -564,8 +577,22 @@ function renderHead(){
   $('rel').textContent=diff===0?'Today':diff===1?'Tomorrow':diff===-1?'Yesterday':d.getFullYear()+(diff>0?' · in '+diff+' days':' · '+(-diff)+' days ago');
   $('pick').value=view;
 }
+function renderDaybar(){
+  const t=ymd(new Date()),tm=addDays(t,1),i=view===t?0:view===tm?1:-1,dp=$('dayPick');
+  dp.style.setProperty('--i',Math.max(0,i));dp.classList.toggle('none',i<0);
+  $('dToday').setAttribute('aria-pressed',i===0);$('dTom').setAttribute('aria-pressed',i===1);
+  const future=view>t,nm=parse(view).toLocaleDateString(undefined,{weekday:'long',month:'short',day:'numeric'});
+  $('aheadMsg').innerHTML=future?`Planning ahead: anything you add goes on <b>${esc(nm)}</b>.`:view<t?`Looking back at <b>${esc(nm)}</b>.`:'';
+  $('copyDay').hidden=!future;
+}
+$('dToday').onclick=()=>go(ymd(new Date()));
+$('dTom').onclick=()=>go(addDays(ymd(new Date()),1));
+$('copyDay').onclick=()=>{const t=ymd(new Date());const src=[...items.values()].filter(i=>i.date===t&&(!i.repeat||i.repeat==='none'));
+  const have=new Set(dayItems(view).map(i=>i.title+'|'+(i.start||'')));let n=0;const added=[];
+  for(const i of src){if(have.has(i.title+'|'+(i.start||'')))continue;const c={...structuredClone(i),id:uid(),date:view,done:false,created:Date.now()+n};delete c.doneOn;items.set(c.id,c);added.push(c.id);n++}
+  saveItems();vt(renderToday);toast(n?'Copied '+n+' item'+(n>1?'s':'')+' from today':'Nothing new to copy from today',n?()=>{for(const id of added)items.delete(id);saveItems();vt(renderToday)}:null)};
 function renderToday(){
-  const todayS=ymd(new Date());
+  const todayS=ymd(new Date());renderDaybar();
   const list=dayItems(view);const rb=routineBlock(view);if(rb)list.push(rb);
   const blocks=list.filter(i=>i.kind==='block'&&i.start).sort((a,b)=>mins(a.start)-mins(b.start));
   const tasks=list.filter(i=>i.kind!=='block'||!i.start).sort((a,b)=>(isDone(a,view)-isDone(b,view))||((mins(a.start)??9999)-(mins(b.start)??9999))||(a.created>b.created?1:-1));
