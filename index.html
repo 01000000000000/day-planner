@@ -314,20 +314,22 @@ details.more summary::-webkit-details-marker{display:none}
 .dchip.cd{padding-left:12px}.dchip.cd b{font:500 15px Jost,sans-serif}
 .chk{display:flex;align-items:center;gap:8px;font-size:13px;color:var(--mut);margin:4px 0 0}
 /* check-in */
-#v-today .card.ci{flex:none;padding:14px 18px;background:linear-gradient(135deg,#fff,#fbf3f1)}
+#v-today .card.ci{flex:none;padding:12px 18px;background:linear-gradient(135deg,#fff,#fbf3f1)}
 .cih{display:flex;justify-content:space-between;align-items:center;gap:10px}
 .cih span{display:flex;flex-direction:column}.cih b{font:500 17px Jost,sans-serif;color:var(--navy)}.cih small{font-size:12px;color:var(--mut)}
 .ci.done .cih small{color:var(--wine)}
-.cib{display:grid;gap:10px;margin-top:12px}
+.cib{display:grid;grid-template-columns:auto 1fr;gap:8px 18px;margin-top:10px;align-items:center}
+.cir{display:contents!important}
+#ciGo{grid-column:1/-1}
 .ci.done .cib{display:none}
 .cir{display:flex;align-items:center;justify-content:space-between;gap:10px}
 .cir>span{font-size:13px;color:var(--mut);width:56px}
-.cisl{display:flex;align-items:center;gap:6px}.cisl b{font:500 18px Jost,sans-serif;min-width:34px;text-align:center}.cisl em{font-style:normal;color:var(--mut);font-size:12px;margin-left:-4px}
+.cisl{display:flex;align-items:center;gap:6px;justify-self:start}.cisl b{font:500 18px Jost,sans-serif;min-width:34px;text-align:center}.cisl em{font-style:normal;color:var(--mut);font-size:12px;margin-left:-4px}
 .cisl button{width:32px;min-height:32px;padding:0;border:1px solid var(--line)}
-.cichips{display:flex;gap:4px;flex-wrap:wrap;justify-content:flex-end}
+.cichips{display:flex;gap:4px;flex-wrap:wrap;justify-content:flex-start}
 .cichips button{min-height:32px;padding:0 10px;border:1px solid var(--line);font-size:13px;color:var(--mut)}
 .cichips button[aria-pressed=true]{background:var(--navy);border-color:var(--navy);color:#fff}
-#ciGo{justify-self:end}
+#ciGo{justify-self:end;min-height:36px;padding:0 18px}
 /* insights */
 .ins{list-style:none;margin:6px 0 0;padding:0;display:grid;gap:10px}
 .ins li{display:flex;gap:12px;align-items:flex-start;padding:12px 14px;border-radius:12px;background:var(--soft);font-size:14px;line-height:1.45;animation:fadeUp .5s var(--e) both}
@@ -392,15 +394,16 @@ details.more summary::-webkit-details-marker{display:none}
 
 /* coach */
 #v-today aside{gap:14px;overflow-y:auto;margin-right:-6px;padding-right:6px}
-#v-today aside>.card:last-of-type{flex:1 0 auto;min-height:320px}
-#v-today .card.co{flex:none;max-height:48%;padding:0;overflow:hidden;background:linear-gradient(180deg,#fff,#fdfbf8)}
+#v-today .card.todo{flex:1 0 280px;min-height:280px}
+#v-today aside>*{flex-shrink:0}
+#v-today .card.co{flex:none;max-height:36%;padding:0;overflow:hidden;background:linear-gradient(180deg,#fff,#fdfbf8)}
 .coh{width:100%;display:flex;align-items:center;justify-content:space-between;padding:14px 18px;border-radius:18px;min-height:0;text-align:left}
 .coh span{display:flex;flex-direction:column}
 .coh b{font:500 17px Jost,sans-serif;color:var(--navy)}
 .coh small{font-size:12px;color:var(--wine)}
 .chev{width:9px;height:9px;border-right:1.5px solid var(--mut);border-bottom:1.5px solid var(--mut);transform:rotate(45deg);transition:transform .35s var(--e);margin-right:4px}
 .co.shut .chev{transform:rotate(-135deg)}
-.cob{overflow-y:auto;max-height:calc(48vh - 60px);padding:0 18px 14px;transition:opacity .3s var(--e)}
+.cob{overflow-y:auto;max-height:calc(36vh - 60px);padding:0 18px 14px;transition:opacity .3s var(--e)}
 .co.shut .cob{display:none}
 .col{list-style:none;margin:0;padding:0}
 .col li{display:flex;align-items:center;gap:10px;padding:8px 0;border-top:1px solid var(--line);animation:fadeUp .4s var(--e) both}
@@ -574,20 +577,20 @@ dialog.closing::backdrop{animation:fade .22s ease-in reverse forwards}
         <button class="btn" id="ciGo">Check in · +5 XP</button>
       </div>
     </div>
-    <div class="card co" id="coach">
-      <button class="coh" id="coH" aria-expanded="true"><span><b id="coT">Suggested for today</b><small id="coN"></small></span><i class="chev"></i></button>
-      <div class="cob" id="coB">
-        <ul class="col" id="coL"></ul>
-        <div class="cof"><button class="ghost" id="coAll">Add all</button><label>I wake up at <input type="time" id="coWake"></label></div>
-      </div>
-    </div>
-    <div class="card">
+    <div class="card todo">
       <h2>To do <small id="tcount"></small></h2>
       <form class="qa" id="qa">
         <input id="qaText" placeholder="Add a task, e.g. 3pm call the dentist" autocomplete="off" aria-label="New task">
         <button>Add</button>
       </form>
       <div class="list"><ul id="tasks"></ul><div id="leftover"></div></div>
+    </div>
+    <div class="card co" id="coach">
+      <button class="coh" id="coH" aria-expanded="true"><span><b id="coT">Suggested for today</b><small id="coN"></small></span><i class="chev"></i></button>
+      <div class="cob" id="coB">
+        <ul class="col" id="coL"></ul>
+        <div class="cof"><button class="ghost" id="coAll">Add all</button><label>I wake up at <input type="time" id="coWake"></label></div>
+      </div>
     </div>
     <div class="foot"><span id="status">Loading…</span><button id="bk">Back up</button><button id="rs">Restore</button><button id="rem" hidden>Turn on reminders</button><input type="file" id="rsf" accept="application/json,.json" hidden></div>
   </aside>
@@ -843,7 +846,7 @@ const short=s=>parse(s).toLocaleDateString(undefined,{weekday:'short',month:'sho
 const CATS=['work','focus','personal','health','errand'];
 const uid=()=>Date.now().toString(36)+Math.random().toString(36).slice(2,8);
 const calm=matchMedia('(prefers-reduced-motion: reduce)');
-function vt(fn){if(!document.startViewTransition||calm.matches||document.hidden)return fn();let ran=false;const run=()=>{if(!ran){ran=true;fn()}};try{document.startViewTransition(run)}catch{run()}setTimeout(run,300)}
+function vt(fn){if(!document.startViewTransition||calm.matches||document.hidden)return fn();let ran=false;const run=()=>{if(!ran){ran=true;fn()}};try{const t=document.startViewTransition(run);t.ready?.catch(()=>{});t.finished?.catch(()=>{});t.updateCallbackDone?.catch(()=>{})}catch{run()}setTimeout(run,300)}
 const load=(k,d)=>{try{const v=JSON.parse(localStorage.getItem(k));return v??d}catch{return d}};
 const store=(k,v)=>{try{localStorage.setItem(k,JSON.stringify(v))}catch{$('status').textContent='This device could not save. Storage may be full.'}};
 
