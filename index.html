@@ -282,6 +282,8 @@ details.more summary::-webkit-details-marker{display:none}
 .daybar .tiny{min-height:36px;font-size:13px}
 [hidden]{display:none!important}
 .ghost,.tiny,.btn,.pri,.fzbtn,.dchip,.sa,.sx,.cnav button,.foot button,.cichips button,.cisl button,.moods button{display:inline-flex;align-items:center;justify-content:center;line-height:1.1;text-align:center}
+#secs,.prog{margin-left:clamp(16px,3vw,36px);margin-right:clamp(16px,3vw,36px);flex:none}
+#secs{width:calc(100% - 2*clamp(16px,3vw,36px))}
 /* phone layout */
 #v-today .card.hello{display:none}
 #secs .ic{display:none}
@@ -554,7 +556,7 @@ html,body{touch-action:manipulation;-webkit-text-size-adjust:100%}
   .nav .pri::before{content:"";position:absolute;inset:0;margin:auto;width:16px;height:16px;background:linear-gradient(#fff,#fff) center/2px 16px no-repeat,linear-gradient(#fff,#fff) center/16px 2px no-repeat}
   .prog{display:none}
   /* bottom tab bar */
-  #secs{position:fixed;left:0;right:0;bottom:0;z-index:40;margin:0;max-width:none;border-radius:0;padding:6px 6px calc(6px + env(safe-area-inset-bottom));background:rgba(255,255,255,.92);backdrop-filter:blur(16px) saturate(1.4);-webkit-backdrop-filter:blur(16px) saturate(1.4);border-top:1px solid var(--line);box-shadow:0 -8px 30px -18px rgba(28,37,65,.25)}
+  #secs{position:fixed;left:0;right:0;bottom:0;z-index:40;margin:0;width:auto;max-width:none;border-radius:0;padding:6px 6px calc(6px + env(safe-area-inset-bottom));background:#fffefc;border-top:1px solid var(--line);box-shadow:0 -8px 30px -18px rgba(28,37,65,.25);transform:translateZ(0);-webkit-transform:translateZ(0);will-change:transform}
   #secs::before{top:4px;height:3px;bottom:auto;width:calc((100% - 12px)/6 * .34);left:calc(6px + (100% - 12px)/6 * .33);border-radius:3px;background:var(--wine);box-shadow:none;transform:translateX(calc(var(--i,0)*100% / .34))}
   #secs button{flex-direction:column;display:flex;align-items:center;justify-content:center;gap:3px;min-height:52px;padding:4px 0 0!important;font-size:10.5px!important;letter-spacing:.01em!important;color:#9a9eae;border-radius:14px}
   #secs button[aria-pressed=true]{color:var(--wine)}
@@ -607,7 +609,6 @@ html,body{touch-action:manipulation;-webkit-text-size-adjust:100%}
   /* whole page scrolls on phones: header scrolls away, bottom always reachable */
   html,body{height:auto!important;overflow:visible!important}
   body{display:block!important;min-height:100dvh;padding-bottom:calc(96px + env(safe-area-inset-bottom))}
-  header{position:relative;z-index:1}
   .views{position:static!important;flex:none!important;min-height:0}
   .view{position:static!important;inset:auto!important;overflow:visible!important;padding:16px 18px 24px!important}
   #v-today{overflow:visible!important;grid-template-rows:none!important;grid-auto-rows:auto!important;align-content:start;height:auto!important}
@@ -632,6 +633,7 @@ html,body{touch-action:manipulation;-webkit-text-size-adjust:100%}
       <button class="pri" id="addBlock">New block</button>
     </div>
   </div>
+</header>
   <nav class="pills" id="secs" style="--n:6" aria-label="Sections">
     <button data-s="today" aria-pressed="true"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2.5v2M12 19.5v2M4.6 4.6l1.4 1.4M18 18l1.4 1.4M2.5 12h2M19.5 12h2M4.6 19.4L6 18M18 6l1.4-1.4"/></svg><span>Today</span></button>
     <button data-s="calendar" aria-pressed="false"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><rect x="3.5" y="5" width="17" height="15.5" rx="3"/><path d="M3.5 10h17M8 3v4M16 3v4"/></svg><span>Calendar</span></button>
@@ -641,7 +643,6 @@ html,body{touch-action:manipulation;-webkit-text-size-adjust:100%}
     <button data-s="journal" aria-pressed="false"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M6 3.5h10.5a2 2 0 0 1 2 2v15H8a2 2 0 0 1-2-2z"/><path d="M6 18.5a2 2 0 0 1 2-2h10.5M10 8h5"/></svg><span>Journal</span></button>
   </nav>
   <div class="prog"><div class="bar"><i id="pbar"></i></div><b id="ptext">0 of 0 done</b></div>
-</header>
 
 <div class="views">
 <div class="view" id="v-today">
@@ -1200,7 +1201,7 @@ function renderW(){
   $('wWeek').innerHTML=days.map(d=>`<div class="${d===todayS?'td':''}"><i class="${dates.has(d)?'on':''}"></i>${parse(d).toLocaleDateString(undefined,{weekday:'short'})}</div>`).join('');
   const list=[...workouts].sort((a,b)=>a.date<b.date?1:a.date>b.date?-1:(b.created||0)-(a.created||0)).slice(0,60);
   $('wCount').textContent=workouts.length?workouts.length+' logged':'';
-  $('wList').innerHTML=list.length?list.map((w,i)=>`<li data-id="${esc(w.id)}" class="${stagger?'in':''}" style="${stagger?`animation-delay:${Math.min(i*35,400)}ms;`:''}view-transition-name:${vn('w'+w.id)}"><span class="ty">${esc((w.type||'?').slice(0,2))}</span><div style="min-width:0"><b>${esc(w.name||w.type)}</b><small>${esc([w.mins?w.mins+' min':'',w.ex?.length?w.ex.map(x=>x.n+(x.s&&x.r?` ${x.s}×${x.r}`:'')+(x.w?` @${x.w}kg`:'')).join(', '):'',w.note].filter(Boolean).join(' · '))}</small></div><span class="chip">${short(w.date)}</span></li>`).join(''):'<li class="empty" style="display:block;cursor:default">No workouts yet. Log your first one on the left.</li>';
+  $('wList').innerHTML=list.length?list.map((w,i)=>`<li data-id="${esc(w.id)}" class="${stagger?'in':''}" style="${stagger?`animation-delay:${Math.min(i*35,400)}ms;`:''}view-transition-name:${vn('w'+w.id)}"><span class="ty">${esc((w.type||'?').slice(0,2))}</span><div style="min-width:0"><b>${esc(w.name||w.type)}</b><small>${esc([w.mins?w.mins+' min':'',w.ex?.length?w.ex.map(x=>x.n+(x.s&&x.r?` ${x.s}×${x.r}`:'')+(x.w?` @${x.w}kg`:'')).join(', '):'',w.note].filter(Boolean).join(' · '))}</small></div><span class="chip">${short(w.date)}</span></li>`).join(''):'<li class="empty" style="display:block;cursor:default">No workouts yet. Workouts you log show up here.</li>';
 }
 $('wList').addEventListener('click',e=>{const li=e.target.closest('li[data-id]');if(!li)return;const w=workouts.find(x=>x.id===li.dataset.id);if(w)editW(w)});
 const _rw=renderW;renderW=function(){_rw();renderPlan()};
