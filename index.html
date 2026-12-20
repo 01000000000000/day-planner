@@ -279,6 +279,11 @@ details.more summary::-webkit-details-marker{display:none}
 .daybar p{margin:0;font-size:14px;color:var(--mut);flex:1;min-width:200px}
 .daybar p b{color:var(--wine);font-weight:500}
 .daybar .tiny{min-height:36px;font-size:13px}
+[hidden]{display:none!important}
+/* phone layout */
+.hello{display:none}
+#secs .ic{display:none}
+
 /* focus */
 .fzbtn{display:flex;align-items:center;gap:8px;border:1px solid var(--line);color:var(--navy)!important;margin-left:8px;font-weight:500}
 .fzbtn:hover{border-color:var(--wine)}
@@ -529,10 +534,77 @@ dialog.closing::backdrop{animation:fade .22s ease-in reverse forwards}
 html,body{touch-action:manipulation;-webkit-text-size-adjust:100%}
 *{-webkit-tap-highlight-color:transparent}
 @media(max-width:820px){input,select,textarea{font-size:16px!important}}
+@media(max-width:820px){
+  header{padding:calc(10px + env(safe-area-inset-top)) 18px 0}
+  .brand{display:none}
+  .top{flex-wrap:nowrap;align-items:center;margin-top:2px;gap:10px}
+  .top>div:first-child{min-width:0}
+  h1{font-size:25px;cursor:pointer;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+  .sub{font-size:12px;letter-spacing:.02em}
+  .nav{flex-wrap:nowrap;gap:6px;position:relative}
+  #prev,#next{display:none}
+  #today{display:none;border:1px solid var(--line);min-height:36px;padding:0 12px;font-size:13px}
+  body.offday[data-sec=today] #today,body.offday[data-sec=journal] #today,body.offday[data-sec=body] #today{display:block}
+  #pick{position:absolute;right:0;top:0;width:1px;height:1px;opacity:0;pointer-events:none}
+  .fzbtn{margin:0;min-height:40px;padding:0 12px;font-size:13px}
+  .nav .pri{margin:0;width:44px;height:44px;min-height:44px;padding:0;border-radius:50%;font-size:0;display:grid;place-items:center;box-shadow:0 6px 18px -6px rgba(139,38,53,.55)}
+  .nav .pri::before{content:"";width:16px;height:16px;background:linear-gradient(#fff,#fff) center/2px 16px no-repeat,linear-gradient(#fff,#fff) center/16px 2px no-repeat}
+  .prog{display:none}
+  /* bottom tab bar */
+  #secs{position:fixed;left:0;right:0;bottom:0;z-index:40;margin:0;max-width:none;border-radius:0;padding:6px 6px calc(6px + env(safe-area-inset-bottom));background:rgba(255,255,255,.92);backdrop-filter:blur(16px) saturate(1.4);-webkit-backdrop-filter:blur(16px) saturate(1.4);border-top:1px solid var(--line);box-shadow:0 -8px 30px -18px rgba(28,37,65,.25)}
+  #secs::before{top:4px;height:3px;bottom:auto;width:calc((100% - 12px)/6 * .34);left:calc(6px + (100% - 12px)/6 * .33);border-radius:3px;background:var(--wine);box-shadow:none;transform:translateX(calc(var(--i,0)*100% / .34))}
+  #secs button{flex-direction:column;display:flex;align-items:center;justify-content:center;gap:3px;min-height:52px;padding:4px 0 0!important;font-size:10.5px!important;letter-spacing:.01em!important;color:#9a9eae;border-radius:14px}
+  #secs button[aria-pressed=true]{color:var(--wine)}
+  #secs .ic{display:block;width:23px;height:23px;fill:none;stroke:currentColor;stroke-width:1.6;stroke-linecap:round;stroke-linejoin:round;transition:transform .35s var(--e)}
+  #secs button[aria-pressed=true] .ic{transform:translateY(-1px) scale(1.06)}
+  #secs button:active{transform:scale(.92)}
+  .view{padding:16px 18px calc(96px + env(safe-area-inset-bottom))}
+  .toast{bottom:calc(84px + env(safe-area-inset-bottom))!important}
+  /* calm today feed */
+  #v-today{row-gap:14px;overflow-y:auto;grid-template-rows:auto minmax(0,1fr)}
+  body.offday #v-today{grid-template-rows:auto auto minmax(0,1fr)}
+  body[data-tab=todo] #v-today{grid-template-rows:none;grid-auto-rows:auto;align-content:start}
+  #v-today aside{overflow:visible;margin:0;padding:0;gap:16px;min-height:max-content;height:auto}
+  #v-today aside,#v-today section{padding-bottom:calc(84px + env(safe-area-inset-bottom))!important}
+  #v-today{padding-bottom:0}
+  #v-today .card{border-radius:22px;padding:18px 20px}
+  .daybar{display:none}
+  body:not(.offday) .daybar{display:none}
+  body.offday .daybar{display:flex}
+  body.offday .daybar .pills,body.offday .dchips{display:none}
+  .tabs{margin:0}
+  .hello{display:block;background:linear-gradient(150deg,#fff 0%,#fbf3f1 100%);border-color:#efe3df}
+  .hk{margin:0;font:500 12px Inter,sans-serif;letter-spacing:.18em;text-transform:uppercase;color:var(--wine)}
+  .hT{font:400 22px/1.3 Jost,sans-serif;color:var(--navy);margin:6px 0 12px}
+  .hello .bar{height:5px}
+  .hnext{display:flex;align-items:center;justify-content:space-between;gap:12px;width:100%;margin-top:16px;padding:12px 14px;border-radius:16px;background:#fff;border:1px solid var(--line);text-align:left;min-height:56px}
+  .hnext span{display:flex;flex-direction:column;font-size:15px;color:var(--navy);min-width:0}
+  .hnext small{font-size:11.5px;color:var(--mut)}
+  .hnext b{flex:none;font-weight:500;font-size:13px;color:#fff;background:var(--navy);border-radius:999px;padding:7px 14px}
+  .hstats{display:flex;gap:8px;margin-top:12px;overflow-x:auto;scrollbar-width:none}
+  .hstats::-webkit-scrollbar{display:none}
+  .hstats button{flex:none;display:flex;flex-direction:column;align-items:flex-start;min-height:0;padding:8px 14px;border-radius:14px;background:var(--soft);font-size:11.5px;color:var(--mut);max-width:160px}
+  .hstats button b{font:500 17px Jost,sans-serif;color:var(--navy);white-space:nowrap;overflow:hidden;text-overflow:ellipsis;max-width:100%}
+  #v-today aside>.card{flex:none!important;min-height:0}
+  #v-today .card.todo{flex:none;min-height:0}
+  .col .cox small{display:none}
+  .col .cox{white-space:nowrap;overflow:hidden;text-overflow:ellipsis;font-size:15px}
+  .col .cot{width:62px}
+  .col li{padding:10px 0}
+  .co:not(.all) .col li[data-k]:nth-child(n+4){display:none}
+  #coMore{display:inline-flex!important}
+  #coMore[hidden]{display:none!important}
+  #v-today .card.todo .list{max-height:none;overflow:visible}
+  #v-today .card.co{max-height:none}
+  .cob{max-height:none!important}
+  #v-today .foot{padding-bottom:8px}
+  .card{border-radius:20px}
+  .wgrid,.bgrid,.sgrid,.cgrid,.jwrap{gap:16px}
+}
 @media(prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
 </style>
 </head>
-<body data-tab="schedule" data-sec="today">
+<body data-tab="todo" data-sec="today">
 <header>
   <div class="brand"><i></i>Ritual</div>
   <div class="top">
@@ -547,12 +619,12 @@ html,body{touch-action:manipulation;-webkit-text-size-adjust:100%}
     </div>
   </div>
   <nav class="pills" id="secs" style="--n:6" aria-label="Sections">
-    <button data-s="today" aria-pressed="true">Today</button>
-    <button data-s="calendar" aria-pressed="false">Calendar</button>
-    <button data-s="workouts" aria-pressed="false">Workouts</button>
-    <button data-s="body" aria-pressed="false">Body</button>
-    <button data-s="habits" aria-pressed="false">Habits</button>
-    <button data-s="journal" aria-pressed="false">Journal</button>
+    <button data-s="today" aria-pressed="true"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2.5v2M12 19.5v2M4.6 4.6l1.4 1.4M18 18l1.4 1.4M2.5 12h2M19.5 12h2M4.6 19.4L6 18M18 6l1.4-1.4"/></svg><span>Today</span></button>
+    <button data-s="calendar" aria-pressed="false"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><rect x="3.5" y="5" width="17" height="15.5" rx="3"/><path d="M3.5 10h17M8 3v4M16 3v4"/></svg><span>Calendar</span></button>
+    <button data-s="workouts" aria-pressed="false"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M6.5 7v10M17.5 7v10M3.5 9.5v5M20.5 9.5v5M6.5 12h11"/></svg><span>Workouts</span></button>
+    <button data-s="body" aria-pressed="false"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 20s-7.5-4.6-7.5-10.2A4.3 4.3 0 0 1 12 7a4.3 4.3 0 0 1 7.5 2.8C19.5 15.4 12 20 12 20z"/></svg><span>Body</span></button>
+    <button data-s="habits" aria-pressed="false"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="8.5"/><path d="M8.3 12.2l2.5 2.5 5-5"/></svg><span>Habits</span></button>
+    <button data-s="journal" aria-pressed="false"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M6 3.5h10.5a2 2 0 0 1 2 2v15H8a2 2 0 0 1-2-2z"/><path d="M6 18.5a2 2 0 0 1 2-2h10.5M10 8h5"/></svg><span>Journal</span></button>
   </nav>
   <div class="prog"><div class="bar"><i id="pbar"></i></div><b id="ptext">0 of 0 done</b></div>
 </header>
@@ -565,12 +637,19 @@ html,body{touch-action:manipulation;-webkit-text-size-adjust:100%}
     <div class="dchips" id="dChips"></div>
     <button class="tiny" id="copyDay" hidden>Copy today's plan</button>
   </div>
-  <div class="pills tabs" id="tabs" style="grid-column:1/-1;margin:0"><button id="tabS" aria-pressed="true">Schedule</button><button id="tabT" aria-pressed="false">To do</button></div>
+  <div class="pills tabs" id="tabs" style="grid-column:1/-1;margin:0"><button id="tabT" aria-pressed="true">My day</button><button id="tabS" aria-pressed="false">Schedule</button></div>
   <section>
     <h2>Schedule <small>Click an hour to add a block</small></h2>
     <div class="tlwrap" id="tlw"><div class="tl" id="tl"></div></div>
   </section>
   <aside>
+    <div class="card hello" id="hello">
+      <p class="hk" id="hK">Good morning</p>
+      <h2 class="hT" id="hT"></h2>
+      <div class="bar"><i id="hBar"></i></div>
+      <button class="hnext" id="hN"></button>
+      <div class="hstats" id="hS"></div>
+    </div>
     <div class="card ci" id="ci">
       <div class="cih"><span><b id="ciT">Morning check-in</b><small id="ciS">How did you sleep, and how do you feel?</small></span><button class="tiny" id="ciEdit" hidden>Edit</button></div>
       <div class="cib" id="ciB">
@@ -592,7 +671,7 @@ html,body{touch-action:manipulation;-webkit-text-size-adjust:100%}
       <button class="coh" id="coH" aria-expanded="true"><span><b id="coT">Suggested for today</b><small id="coN"></small></span><i class="chev"></i></button>
       <div class="cob" id="coB">
         <ul class="col" id="coL"></ul>
-        <div class="cof"><button class="ghost" id="coAll">Add all</button><label>I wake up at <input type="time" id="coWake"></label></div>
+        <div class="cof"><button class="ghost" id="coMore" style="display:none"></button><button class="ghost" id="coAll">Add all</button><label>I wake up at <input type="time" id="coWake"></label></div>
       </div>
     </div>
     <div class="foot"><span id="status">Loading…</span><button id="bk">Back up</button><button id="rs">Restore</button><button id="rem" hidden>Turn on reminders</button><input type="file" id="rsf" accept="application/json,.json" hidden></div>
@@ -874,7 +953,7 @@ function onDay(it,d){
   return it.date===d;
 }
 const isDone=(it,d)=>it.repeat&&it.repeat!=='none'?!!(it.doneOn&&it.doneOn[d]):!!it.done;
-const rDay=()=>{renderToday();renderCal();renderCoach();renderCheckin();renderLevel()};
+const rDay=()=>{renderToday();renderHello();renderCal();renderCoach();renderCheckin();renderLevel()};
 function persist(it){items.set(it.id,it);saveItems();vt(rDay)}
 function remove(id){items.delete(id);saveItems();vt(rDay)}
 const dayItems=d=>[...items.values()].filter(it=>onDay(it,d));
@@ -882,8 +961,8 @@ const vn=id=>'v'+String(id).replace(/[^A-Za-z0-9_-]/g,'');
 const inn=i=>stagger?` in" style="animation-delay:${Math.min(i*35,400)}ms`:'';
 
 function renderHead(){
-  const d=parse(view),todayS=ymd(new Date());
-  $('title').textContent=d.toLocaleDateString(undefined,{weekday:'long',month:'long',day:'numeric'});
+  const d=parse(view),todayS=ymd(new Date());document.body.classList.toggle('offday',view!==todayS);
+  const sm=innerWidth<=820;$('title').textContent=d.toLocaleDateString(undefined,{weekday:sm&&view!==todayS?'short':'long',month:sm?'short':'long',day:'numeric'});
   const diff=Math.round((d-parse(todayS))/864e5);
   $('rel').textContent=diff===0?'Today':diff===1?'Tomorrow':diff===-1?'Yesterday':d.getFullYear()+(diff>0?' · in '+diff+' days':' · '+(-diff)+' days ago');
   $('pick').value=view;
@@ -972,7 +1051,7 @@ $('qa').addEventListener('submit',e=>{
   persist({id:uid(),kind:'task',title:t.slice(0,120),date:view,start,end:'',cat:'work',repeat:'none',done:false,created:Date.now()});
   $('qaText').value='';
 });
-function tab(t){document.body.dataset.tab=t;$('tabs').style.setProperty('--i',t==='todo'?1:0);$('tabS').setAttribute('aria-pressed',t==='schedule');$('tabT').setAttribute('aria-pressed',t==='todo')}
+function tab(t){document.body.dataset.tab=t;$('tabs').style.setProperty('--i',t==='todo'?0:1);$('tabS').setAttribute('aria-pressed',t==='schedule');$('tabT').setAttribute('aria-pressed',t==='todo')}
 $('tabS').onclick=()=>{tab('schedule');jump='instant';requestAnimationFrame(focusTime)};$('tabT').onclick=()=>tab('todo');
 
 /* block / task dialog */
@@ -1296,7 +1375,7 @@ function focusTime(){const w=$('tlw');if(!w||!w.clientHeight)return;const todayS
   if(view===todayS){const n=new Date();m=n.getHours()*60+n.getMinutes()}
   else{const b=dayItems(view).filter(i=>i.kind==='block'&&i.start).map(i=>mins(i.start));m=b.length?Math.min(...b):8*60}
   const y=m/1440*$('tl').offsetHeight-w.clientHeight*.3;w.scrollTo({top:Math.max(0,y),behavior:jump==='instant'||calm.matches?'instant':'smooth'});jump=null}
-function renderAll(){renderHead();renderToday();renderCoach();renderCheckin();renderCal();renderW();renderBody();renderH();renderJ();stagger=false;if(jump&&sec==='today')requestAnimationFrame(focusTime)}
+function renderAll(){renderHead();renderToday();renderHello();renderCoach();renderCheckin();renderCal();renderW();renderBody();renderH();renderJ();stagger=false;if(jump&&sec==='today')requestAnimationFrame(focusTime)}
 function show(s){if(!SECS.includes(s))s='today';const was=sec;sec=s;document.body.dataset.sec=s;
   $('secs').style.setProperty('--i',SECS.indexOf(s));
   for(const b of $('secs').children)b.setAttribute('aria-pressed',b.dataset.s===s);
@@ -1306,7 +1385,7 @@ function show(s){if(!SECS.includes(s))s='today';const was=sec;sec=s;document.bod
   if(s==='body')requestAnimationFrame(drawCharts);
   if(location.hash.slice(1)!==s)history.replaceState(null,'','#'+s);
 }
-$('secs').addEventListener('click',e=>{const s=e.target.dataset.s;if(s)show(s)});
+$('secs').addEventListener('click',e=>{const s=e.target.closest('[data-s]')?.dataset.s;if(s)show(s)});
 addEventListener('hashchange',()=>show(location.hash.slice(1)));
 function go(d){if(d===view)return;if(sec==='journal')clearTimeout(jt);clearTimeout(bt);const dir=d>view?'slide-l':'slide-r';view=d;stagger=true;jump='smooth';if(!wEdit)resetW();renderAll();const b=document.body;b.classList.remove('slide-l','slide-r');void b.offsetWidth;b.classList.add(dir);clearTimeout(go.t);go.t=setTimeout(()=>b.classList.remove(dir),500)}
 $('prev').onclick=()=>go(addDays(view,-1));
@@ -1330,6 +1409,26 @@ addEventListener('keydown',e=>{
 });
 
 for(const ev of ['gesturestart','gesturechange'])document.addEventListener(ev,e=>e.preventDefault(),{passive:false});
+/* ---------- phone: calm today feed ---------- */
+function renderHello(){
+  const t=ymd(new Date()),d=view,h=new Date().getHours(),list=dayItems(d);const rb=routineBlock(d);if(rb)list.push(rb);
+  const done=list.filter(i=>isDone(i,d)).length,n=list.length;
+  $('hK').textContent=d===t?(h<5?'Up late':h<12?'Good morning':h<18?'Good afternoon':'Good evening'):d>t?'Planning ahead':'Looking back';
+  $('hT').textContent=n?(d<t?`You did ${done} of ${n}.`:`${n} thing${n===1?'':'s'} planned${done?`, ${done} done`:''}.`):(d<t?'Nothing was planned.':'A clear day. Add something below.');
+  $('hBar').style.width=(n?done/n*100:0)+'%';
+  let nx=null;if(d===t){const m=h*60+new Date().getMinutes();const bl=list.filter(i=>i.kind==='block'&&i.start&&!isDone(i,d)).sort((a,b)=>mins(a.start)-mins(b.start));nx=bl.find(i=>i.end&&mins(i.start)<=m&&mins(i.end)>m);if(nx)nx={it:nx,now:true};else{const f=bl.find(i=>mins(i.start)>m);if(f)nx={it:f,now:false}}}
+  const N=$('hN');if(nx){N.hidden=false;N.dataset.t=nx.it.title;N.innerHTML=`<span><small>${nx.now?'Now':'Up next · '+fmtT(nx.it.start)}</small>${esc(nx.it.title)}</span><b>Focus</b>`}else if(d===t){N.hidden=false;N.dataset.t='';N.innerHTML=`<span><small>Tomorrow</small>Plan it before bed</span><b>Plan</b>`}else N.hidden=true;
+  const fm=focusMinsOn(t),q=questState(t).filter(x=>x.done).length;
+  const cds=[...items.values()].filter(i=>i.cd).map(i=>[nextOcc(i,t),i]).filter(x=>x[0]).sort((a,b)=>a[0]<b[0]?-1:1).slice(0,2);
+  $('hS').innerHTML=(d===t?`<button data-go="tom"><b>Tomorrow</b>plan it</button><button data-go="focus"><b>${hmin(fm)}</b>focus</button><button data-go="quests"><b>${q}/3</b>quests</button>`:'')+cds.map(([dd,i])=>{const k=Math.round((parse(dd)-parse(t))/864e5);return `<button data-d="${dd}"><b>${k===0?'Today':k+'d'}</b>${esc(i.title)}</button>`}).join('');
+}
+$('hN').onclick=()=>{const t=$('hN').dataset.t;if(t)openFocus(t);else go(addDays(ymd(new Date()),1))};
+$('hS').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;if(b.dataset.go==='tom')go(addDays(ymd(new Date()),1));else if(b.dataset.go==='focus')openFocus();else if(b.dataset.go==='quests')show('habits');else if(b.dataset.d)go(b.dataset.d)});
+$('title').addEventListener('click',()=>{const p=$('pick');try{p.showPicker()}catch(e){p.focus();p.click()}});
+{let sx=0,sy=0,ok=false;const V=document.querySelector('.views');
+ V.addEventListener('touchstart',e=>{if(sec!=='today'||e.touches.length>1||e.target.closest('input,textarea,button,.blk,dialog')){ok=false;return}ok=true;sx=e.touches[0].clientX;sy=e.touches[0].clientY},{passive:true});
+ V.addEventListener('touchend',e=>{if(!ok)return;ok=false;const dx=e.changedTouches[0].clientX-sx,dy=e.changedTouches[0].clientY-sy;if(Math.abs(dx)>70&&Math.abs(dx)>Math.abs(dy)*1.6)go(addDays(view,dx<0?1:-1))},{passive:true});}
+
 /* ---------- focus timer ---------- */
 let focusLog=load('ritual.focus.v1',[]);if(!Array.isArray(focusLog))focusLog=[];
 let fz=load('ritual.fz.v1',{});if(!fz||typeof fz!=='object')fz={};fz.len=fz.len||25;fz.goal=fz.goal||120;fz.state=fz.state||'idle';
@@ -1538,7 +1637,7 @@ function renderCoach(){
   $('coN').textContent=L.length?L.length+' ideas, based on your targets and routine':'All set for the day';
   $('coach').classList.toggle('shut',!!coach.shut);$('coH').setAttribute('aria-expanded',!coach.shut);
   $('coL').innerHTML=L.length?L.map((s,i)=>`<li data-k="${esc(s.key)}" style="animation-delay:${Math.min(i*30,300)}ms"><span class="cot">${s.start?fmtT(s.start):'Any time'}</span><span class="cox"><i class="c-${esc(s.cat)}"></i>${esc(s.title)}<small>${esc(s.why)}</small></span><button class="sa">Add</button><button class="sx" aria-label="Skip">×</button></li>`).join(''):`<li class="coDone">You've gone through all ${all.length} ideas. Nice planning.</li>`;
-  $('coAll').hidden=L.length<2;$('coWake').value=coach.wake;
+  $('coAll').hidden=L.length<2;$('coMore').hidden=L.length<=3;$('coMore').textContent=$('coach').classList.contains('all')?'Show less':'Show all '+L.length;$('coWake').value=coach.wake;
 }
 function coachAccept(d,list){const n0=Date.now();const ids=[];list.forEach((s,i)=>{const it={id:uid(),kind:s.start&&s.end?'block':'task',title:s.title,date:d,start:s.start,end:s.end,cat:s.cat,repeat:'none',done:false,created:n0+i,sug:s.key};items.set(it.id,it);ids.push(it.id)});saveItems();vt(rDay);return ids}
 function coachDone(key,d){
@@ -1550,6 +1649,7 @@ $('coL').addEventListener('click',e=>{const li=e.target.closest('li[data-k]');if
   if(e.target.closest('.sa')){const s=suggest(d).find(x=>x.key===k);if(!s)return;li.classList.add('left');setTimeout(()=>{const ids=coachAccept(d,[s]);toast('Added to your '+(s.start&&s.end?'schedule':'to-do list'),()=>{ids.forEach(id=>items.delete(id));saveItems();rDay()})},180)}
   else if(e.target.closest('.sx')){li.classList.add('left');setTimeout(()=>{(coach.skip[d]=coach.skip[d]||[]).push(k);saveCo();vt(renderCoach);toast('Skipped',()=>{coach.skip[d]=coach.skip[d].filter(x=>x!==k);saveCo();renderCoach()})},180)}});
 $('coAll').onclick=()=>{const d=view,L=coachPending(d);if(!L.length)return;const ids=coachAccept(d,L);toast(L.length+' added to your day',()=>{ids.forEach(id=>items.delete(id));saveItems();rDay()})};
+$('coMore').onclick=()=>{$('coach').classList.toggle('all');renderCoach()};
 $('coWake').onchange=e=>{if(e.target.value){coach.wake=e.target.value;saveCo();renderCoach()}};
 
 /* ---------- calendar ---------- */
