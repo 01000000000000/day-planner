@@ -279,6 +279,83 @@ details.more summary::-webkit-details-marker{display:none}
 .daybar p{margin:0;font-size:14px;color:var(--mut);flex:1;min-width:200px}
 .daybar p b{color:var(--wine);font-weight:500}
 .daybar .tiny{min-height:36px;font-size:13px}
+/* focus */
+.fzbtn{display:flex;align-items:center;gap:8px;border:1px solid var(--line);color:var(--navy)!important;margin-left:8px;font-weight:500}
+.fzbtn:hover{border-color:var(--wine)}
+.fzdot{width:8px;height:8px;border-radius:50%;background:var(--wine);opacity:.35}
+.fzbtn.on{background:var(--navy);border-color:var(--navy);color:#fff!important}.fzbtn.on .fzdot{opacity:1;background:#fff;animation:fzPulse 1.6s ease-in-out infinite}
+.fzbtn.brk{background:var(--health);border-color:var(--health);color:#fff!important}.fzbtn.brk .fzdot{opacity:1;background:#fff}
+@keyframes fzPulse{50%{transform:scale(.55);opacity:.5}}
+#fz{position:fixed;inset:0;z-index:95;display:grid;place-items:center;background:radial-gradient(circle at 50% 40%,#fff,var(--bg) 70%);animation:lvIn .35s var(--e) both;overflow:auto}
+#fz[hidden]{display:none}
+.fzx{display:flex;flex-direction:column;align-items:center;gap:16px;padding:24px;width:min(440px,100%)}
+.fzk{margin:0;font:500 12px Inter,sans-serif;letter-spacing:.4em;text-transform:uppercase;color:var(--wine)}
+.fzl{width:100%;text-align:center;border:0;border-bottom:1px solid var(--line);background:none;font:400 20px Jost,sans-serif;padding:6px;color:var(--navy)}
+.fzl:focus{outline:none;border-color:var(--wine)}
+.fzring{position:relative;width:min(300px,72vw);aspect-ratio:1}
+.fzring svg{width:100%;height:100%;transform:rotate(-90deg)}
+.fzt{fill:none;stroke:var(--soft);stroke-width:6}
+.fzp{fill:none;stroke:var(--wine);stroke-width:6;stroke-linecap:round;stroke-dasharray:628.3;stroke-dashoffset:0;transition:stroke-dashoffset 1s linear,stroke .4s}
+#fz.brk .fzp{stroke:var(--health)}#fz.brk .fzk{color:var(--health)}
+.fztime{position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center}
+.fztime b{font:400 clamp(52px,12vw,76px) Jost,sans-serif;color:var(--navy);font-variant-numeric:tabular-nums;letter-spacing:.02em}
+.fztime small{color:var(--mut);font-size:13px;margin-top:2px}
+#fz.run .fztime b{animation:fzBreath 4s ease-in-out infinite}
+@keyframes fzBreath{50%{opacity:.75}}
+#fzM{width:100%;margin:0}#fzM[hidden]{display:none}
+.fzacts{display:flex;gap:10px;flex-wrap:wrap;justify-content:center}
+.fzday{width:100%;display:flex;align-items:center;gap:12px}.fzday small{color:var(--mut);font-size:12px;white-space:nowrap}
+.dchips{display:flex;gap:8px;flex-wrap:wrap;align-items:center}
+.dchip{display:flex;align-items:center;gap:8px;min-height:36px;padding:0 14px 0 8px;border:1px solid var(--line);background:#fff;font-size:13px;color:var(--navy)}
+.dchip:hover{border-color:var(--wine)}
+.dchip svg{width:24px;height:24px;transform:rotate(-90deg)}
+.dchip .rt{fill:none;stroke:var(--soft);stroke-width:4}.dchip .rp{fill:none;stroke:var(--wine);stroke-width:4;stroke-linecap:round;transition:stroke-dashoffset .8s var(--e)}
+.dchip b{font-weight:500;color:var(--wine)}
+.dchip.cd{padding-left:12px}.dchip.cd b{font:500 15px Jost,sans-serif}
+.chk{display:flex;align-items:center;gap:8px;font-size:13px;color:var(--mut);margin:4px 0 0}
+/* check-in */
+#v-today .card.ci{flex:none;padding:14px 18px;background:linear-gradient(135deg,#fff,#fbf3f1)}
+.cih{display:flex;justify-content:space-between;align-items:center;gap:10px}
+.cih span{display:flex;flex-direction:column}.cih b{font:500 17px Jost,sans-serif;color:var(--navy)}.cih small{font-size:12px;color:var(--mut)}
+.ci.done .cih small{color:var(--wine)}
+.cib{display:grid;gap:10px;margin-top:12px}
+.ci.done .cib{display:none}
+.cir{display:flex;align-items:center;justify-content:space-between;gap:10px}
+.cir>span{font-size:13px;color:var(--mut);width:56px}
+.cisl{display:flex;align-items:center;gap:6px}.cisl b{font:500 18px Jost,sans-serif;min-width:34px;text-align:center}.cisl em{font-style:normal;color:var(--mut);font-size:12px;margin-left:-4px}
+.cisl button{width:32px;min-height:32px;padding:0;border:1px solid var(--line)}
+.cichips{display:flex;gap:4px;flex-wrap:wrap;justify-content:flex-end}
+.cichips button{min-height:32px;padding:0 10px;border:1px solid var(--line);font-size:13px;color:var(--mut)}
+.cichips button[aria-pressed=true]{background:var(--navy);border-color:var(--navy);color:#fff}
+#ciGo{justify-self:end}
+/* insights */
+.ins{list-style:none;margin:6px 0 0;padding:0;display:grid;gap:10px}
+.ins li{display:flex;gap:12px;align-items:flex-start;padding:12px 14px;border-radius:12px;background:var(--soft);font-size:14px;line-height:1.45;animation:fadeUp .5s var(--e) both}
+.ins li b{font:500 22px/1 Jost,sans-serif;color:var(--wine);min-width:54px}
+/* quests */
+.qs{list-style:none;margin:8px 0 0;padding:0}
+.qs li{display:flex;align-items:center;gap:12px;padding:10px 0;border-bottom:1px solid var(--line);font-size:14px}
+.qs li:last-child{border:0}
+.qs input{appearance:none;-webkit-appearance:none;width:22px;height:22px;border-radius:7px;border:1.5px solid var(--line);margin:0;flex:none;cursor:pointer;display:grid;place-items:center;transition:all .3s var(--e)}
+.qs input:checked{background:var(--wine);border-color:var(--wine)}
+.qs input:checked::after{content:"";width:9px;height:5px;border-left:2px solid #fff;border-bottom:2px solid #fff;transform:rotate(-45deg) translate(1px,-1px)}
+.qs input:disabled{cursor:default}
+.qs li.dn span{color:var(--mut);text-decoration:line-through}
+.qs span{flex:1}.qs small{color:var(--wine);font-size:12px}
+.qs .auto{font-size:11px;color:var(--mut);display:block;text-decoration:none!important}
+.qbonus{margin:8px 0 0;font-size:12.5px;color:var(--mut)}.qbonus.on{color:var(--wine)}
+/* achievements */
+.ach{display:grid;grid-template-columns:repeat(auto-fill,minmax(70px,1fr));gap:12px 8px;margin-top:12px}
+.ach button{display:flex;flex-direction:column;align-items:center;gap:6px;min-height:0;padding:4px 0;border-radius:12px;text-align:center}
+.ach button:hover{background:var(--soft)}
+.ach i{width:46px;height:46px;border-radius:50%;display:grid;place-items:center;font:600 13px Jost,sans-serif;font-style:normal;color:#b8901f;background:radial-gradient(circle at 35% 30%,#fff,#fbf4e4);border:1.5px solid #dcb84a;box-shadow:0 4px 14px -6px rgba(184,144,31,.6)}
+.ach small{font-size:10.5px;line-height:1.2;color:var(--navy)}
+.ach .lk i{color:#c4c0b8;background:var(--soft);border:1.5px dashed #d8d2c8;box-shadow:none}
+.ach .lk small{color:var(--mut)}
+.ach .nw i{animation:achNew 1.2s cubic-bezier(.2,1.6,.4,1)}
+@keyframes achNew{0%{transform:scale(0) rotate(-180deg)}100%{transform:none}}
+#lvup.ach .lvbadge span{font-size:44px}
+
 /* level up */
 #lvup{position:fixed;inset:0;z-index:100;display:grid;place-items:center;background:radial-gradient(circle at 50% 45%,rgba(255,255,255,.92),rgba(251,249,246,.86) 60%,rgba(245,241,235,.9));backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px);animation:lvIn .35s var(--e) both;cursor:pointer}
 #lvup[hidden]{display:none}#lvup.out{animation:lvOut .4s var(--e) both}
@@ -314,7 +391,8 @@ details.more summary::-webkit-details-marker{display:none}
 .ranks li.cur{cursor:pointer}
 
 /* coach */
-#v-today aside{gap:14px}
+#v-today aside{gap:14px;overflow-y:auto;margin-right:-6px;padding-right:6px}
+#v-today aside>.card:last-of-type{flex:1 0 auto;min-height:320px}
 #v-today .card.co{flex:none;max-height:48%;padding:0;overflow:hidden;background:linear-gradient(180deg,#fff,#fdfbf8)}
 .coh{width:100%;display:flex;align-items:center;justify-content:space-between;padding:14px 18px;border-radius:18px;min-height:0;text-align:left}
 .coh span{display:flex;flex-direction:column}
@@ -458,6 +536,7 @@ dialog.closing::backdrop{animation:fade .22s ease-in reverse forwards}
       <button id="today">Today</button>
       <button id="next" aria-label="Next day">›</button>
       <input type="date" id="pick" aria-label="Pick a date">
+      <button class="fzbtn" id="fzOpen" aria-label="Focus timer"><i class="fzdot"></i><span id="fzMini">Focus</span></button>
       <button class="pri" id="addBlock">New block</button>
     </div>
   </div>
@@ -477,6 +556,7 @@ dialog.closing::backdrop{animation:fade .22s ease-in reverse forwards}
   <div class="daybar">
     <div class="pills" id="dayPick"><button id="dToday" aria-pressed="true">Today</button><button id="dTom" aria-pressed="false">Plan tomorrow</button></div>
     <p id="aheadMsg"></p>
+    <div class="dchips" id="dChips"></div>
     <button class="tiny" id="copyDay" hidden>Copy today's plan</button>
   </div>
   <div class="pills tabs" id="tabs" style="grid-column:1/-1;margin:0"><button id="tabS" aria-pressed="true">Schedule</button><button id="tabT" aria-pressed="false">To do</button></div>
@@ -485,6 +565,15 @@ dialog.closing::backdrop{animation:fade .22s ease-in reverse forwards}
     <div class="tlwrap" id="tlw"><div class="tl" id="tl"></div></div>
   </section>
   <aside>
+    <div class="card ci" id="ci">
+      <div class="cih"><span><b id="ciT">Morning check-in</b><small id="ciS">How did you sleep, and how do you feel?</small></span><button class="tiny" id="ciEdit" hidden>Edit</button></div>
+      <div class="cib" id="ciB">
+        <div class="cir"><span>Sleep</span><div class="cisl"><button type="button" data-sl="-0.5" aria-label="Less sleep">−</button><b id="ciSl">7.5</b><em>h</em><button type="button" data-sl="0.5" aria-label="More sleep">+</button></div></div>
+        <div class="cir"><span>Energy</span><div class="cichips" id="ciE"><button data-v="1">1</button><button data-v="2">2</button><button data-v="3">3</button><button data-v="4">4</button><button data-v="5">5</button></div></div>
+        <div class="cir"><span>Mood</span><div class="cichips" id="ciM"><button data-v="great">Great</button><button data-v="good">Good</button><button data-v="okay">Okay</button><button data-v="low">Low</button></div></div>
+        <button class="btn" id="ciGo">Check in · +5 XP</button>
+      </div>
+    </div>
     <div class="card co" id="coach">
       <button class="coh" id="coH" aria-expanded="true"><span><b id="coT">Suggested for today</b><small id="coN"></small></span><i class="chev"></i></button>
       <div class="cob" id="coB">
@@ -623,6 +712,7 @@ dialog.closing::backdrop{animation:fade .22s ease-in reverse forwards}
     </div>
     <div class="bcol">
       <div class="stats" id="bStats" style="margin:0"></div>
+      <div class="card"><h2>Insights <small>From your check-ins</small></h2><div id="bIns"></div></div>
       <div class="card"><h2>Today's targets <small id="bDay"></small></h2><div class="goals" id="bGoals"></div></div>
       <div class="card"><h2>Bodyweight <small id="bTrend"></small></h2><div class="chart" id="cWeight"></div></div>
       <div class="card charts2"><div><h3>Sleep, last 14 days</h3><div class="chart" id="cSleep"></div></div><div><h3>Water, last 14 days</h3><div class="chart" id="cWater"></div></div></div>
@@ -640,6 +730,8 @@ dialog.closing::backdrop{animation:fade .22s ease-in reverse forwards}
   </div>
   </div>
   <div class="sside">
+    <div class="card"><h2>Today's quests <small id="qsN"></small></h2><ul class="qs" id="qsL"></ul></div>
+    <div class="card"><h2>Achievements <small id="acN"></small></h2><div class="ach" id="acG"></div></div>
     <div class="card"><h2>Last 7 days <small id="hsPc"></small></h2><div class="wk" id="hsWk"></div><div class="kpis" id="hsK"></div></div>
     <div class="card"><h2>Longest streaks</h2><ul class="tops" id="hsTop"></ul></div>
     <div class="card"><h2>Rank path <small>Level up to climb</small></h2><ul class="ranks" id="hsR"></ul></div>
@@ -675,6 +767,14 @@ dialog.closing::backdrop{animation:fade .22s ease-in reverse forwards}
 </div>
 </div>
 
+<div id="fz" hidden><div class="fzx">
+  <p class="fzk" id="fzK">Focus</p>
+  <input class="fzl" id="fzL" placeholder="What are you working on?" maxlength="80" autocomplete="off">
+  <div class="fzring"><svg viewBox="0 0 220 220" aria-hidden="true"><circle class="fzt" cx="110" cy="110" r="100"/><circle class="fzp" id="fzP" cx="110" cy="110" r="100"/></svg><div class="fztime"><b id="fzT">25:00</b><small id="fzSub">Ready</small></div></div>
+  <div class="pills" id="fzM" style="--n:3"><button data-m="25" aria-pressed="true">25 min</button><button data-m="50" aria-pressed="false">50 min</button><button data-m="90" aria-pressed="false">90 min</button></div>
+  <div class="fzacts"><button class="btn" id="fzGo">Start focus</button><button class="ghost" id="fzStop" hidden>End</button><button class="ghost" id="fzX">Close</button></div>
+  <div class="fzday"><div class="bar"><i id="fzBar"></i></div><small id="fzDay"></small></div>
+</div></div>
 <div id="lvup" hidden aria-live="assertive"><canvas id="lvC"></canvas><div class="lvx">
   <div class="lvring r1"></div><div class="lvring r2"></div><div class="lvring r3"></div>
   <div class="lvrays"></div>
@@ -706,8 +806,10 @@ dialog.closing::backdrop{animation:fade .22s ease-in reverse forwards}
         <option value="none">Just this day</option><option value="daily">Every day</option><option value="weekdays">Weekdays</option><option value="weekly">Every week</option><option value="monthly">Every month</option><option value="yearly">Every year</option>
       </select></label>
     </div>
+    <label class="chk"><input type="checkbox" id="fCd"> Show a countdown to this on Today</label>
     <div class="acts">
       <button type="button" class="del" id="fDel">Delete</button>
+      <button type="button" class="ghost" id="fFocus" hidden>Focus on this</button>
       <span style="display:flex;gap:8px;margin-left:auto">
         <button type="button" class="ghost" id="fCancel">Cancel</button>
         <button class="btn" id="fSave">Save</button>
@@ -766,7 +868,7 @@ function onDay(it,d){
   return it.date===d;
 }
 const isDone=(it,d)=>it.repeat&&it.repeat!=='none'?!!(it.doneOn&&it.doneOn[d]):!!it.done;
-const rDay=()=>{renderToday();renderCal();renderCoach();renderLevel()};
+const rDay=()=>{renderToday();renderCal();renderCoach();renderCheckin();renderLevel()};
 function persist(it){items.set(it.id,it);saveItems();vt(rDay)}
 function remove(id){items.delete(id);saveItems();vt(rDay)}
 const dayItems=d=>[...items.values()].filter(it=>onDay(it,d));
@@ -780,7 +882,7 @@ function renderHead(){
   $('rel').textContent=diff===0?'Today':diff===1?'Tomorrow':diff===-1?'Yesterday':d.getFullYear()+(diff>0?' · in '+diff+' days':' · '+(-diff)+' days ago');
   $('pick').value=view;
 }
-function renderDaybar(){
+function renderDaybar(){renderChips();
   const t=ymd(new Date()),tm=addDays(t,1),i=view===t?0:view===tm?1:-1,dp=$('dayPick');
   dp.style.setProperty('--i',Math.max(0,i));dp.classList.toggle('none',i<0);
   $('dToday').setAttribute('aria-pressed',i===0);$('dTom').setAttribute('aria-pressed',i===1);
@@ -875,7 +977,7 @@ function openForm(it,preset={}){
   editing=it||null;const v=it||{kind:'task',title:'',date:view,start:'',end:'',cat:'work',repeat:'none',...preset};
   $('fName').value=v.title;$('fDate').value=v.date;$('fStart').value=v.start||'';$('fEnd').value=v.end||'';
   $('fCat').value=CATS.includes(v.cat)?v.cat:'work';$('fRep').value=v.repeat||'none';
-  $('fDel').hidden=!it;setKind(v.kind==='block'?'block':'task');
+  $('fDel').hidden=!it;$('fFocus').hidden=!it;$('fCd').checked=!!v.cd;setKind(v.kind==='block'?'block':'task');
   $('dlg').showModal();$('fName').focus();
 }
 function closeDlg(){const d=$('dlg');if(!d.open||d.classList.contains('closing'))return;if(calm.matches)return d.close();d.classList.add('closing');setTimeout(()=>{d.classList.remove('closing');d.close()},210)}
@@ -888,7 +990,7 @@ $('f').addEventListener('submit',e=>{
   if(kind==='block'&&!start)return $('fStart').focus();
   if(start&&end&&mins(end)<=mins(start))end='';
   const base=editing?structuredClone(editing):{id:uid(),done:false,created:Date.now()};
-  persist({...base,kind,title:title.slice(0,120),date:$('fDate').value||view,start,end,cat:$('fCat').value,repeat:$('fRep').value});
+  persist({...base,kind,title:title.slice(0,120),date:$('fDate').value||view,start,end,cat:$('fCat').value,repeat:$('fRep').value,cd:$('fCd').checked||undefined});
   closeDlg();
 });
 let undoFn=null,tt;
@@ -1030,7 +1132,7 @@ function renderBody(){
   paintEnergy(o.energy??null);paintWater(o.water||0);$('bSaved').textContent='';$('bDay').textContent=short(view);
   fillTargets();renderBodyStats();
 }
-function renderBodyStats(){
+function renderBodyStats(){renderInsights();
   const o=body[view]||{},P=profile,lw=latestWeight();
   const g=[['Calories',o.cal,P.calorieGoal,'kcal'],['Protein',o.prot,P.proteinGoal,'g'],['Water',o.water,P.waterGoal,'glasses'],['Sleep',o.sleep,P.sleepGoal,'h']];
   $('bGoals').innerHTML=g.map(([l,v,t,u])=>{const pc=t?Math.min(100,(v||0)/t*100):0;return `<div class="goal"><div><span>${l}</span><span><b>${v??0}</b> / ${t??'–'} ${u}</span></div><div class="bar"><i class="${pc>=100?'met':''}" style="width:${pc}%"></i></div></div>`}).join('');
@@ -1082,13 +1184,14 @@ const RCOL={Rookie:['#1c2541','#3a4a7a'],Bronze:['#a86b3c','#c9895a'],Silver:['#
 const RLINE={Rookie:'Every legend starts here.',Bronze:'You showed up again and again. It is starting to stick.',Silver:'Real consistency. Most people never get this far.',Gold:'Your habits are part of who you are now.',Platinum:'Discipline on autopilot. Keep stacking days.',Diamond:'Rare air. Pressure made this.',Champion:'You are the standard others aim for.',Legend:'The very top. Ritual bows to you.'};
 const rankOf=L=>RANKS.filter(r=>L>=r[1]).pop()[0];
 let lvlSeen=+(localStorage.getItem('ritual.lvl.v1')||0);
-function celebrate(L,rankUp){
-  const o=$('lvup'),r=rankOf(L),[c,c2]=RCOL[r]||RCOL.Rookie,x=o.querySelector('.lvx');
+const celebQ=[];
+function celebrate(L,rankUp){const r=rankOf(L),[c,c2]=RCOL[r]||RCOL.Rookie;
+  showCeleb({n:L,k:rankUp?'New rank unlocked':'Level up',t:rankUp?r:'Level '+L,s:rankUp?RLINE[r]:`${r} rank. ${(()=>{const nx=RANKS.find(q=>q[1]>L);return nx?(nx[1]-L)+' more level'+(nx[1]-L>1?'s':'')+' to '+nx[0]+'.':'You are at the top.'})()}`,c,c2,big:rankUp})}
+function showCeleb(o0){const o=$('lvup');if(!o.hidden&&!o.classList.contains('out')){celebQ.push(o0);return}
+  const{n,k,t,s,c,c2,big,ach}=o0,rankUp=big,x=o.querySelector('.lvx');
   x.style.setProperty('--c',c);x.style.setProperty('--c2',c2);
-  $('lvN').textContent=L;$('lvK').textContent=rankUp?'New rank unlocked':'Level up';
-  $('lvT').textContent=rankUp?r:'Level '+L;
-  $('lvS').textContent=rankUp?RLINE[r]:`${r} rank. ${(()=>{const nx=RANKS.find(q=>q[1]>L);return nx?(nx[1]-L)+' more level'+(nx[1]-L>1?'s':'')+' to '+nx[0]+'.':'You are at the top.'})()}`;
-  o.classList.toggle('rank',!!rankUp);o.classList.remove('out');
+  $('lvN').textContent=n;$('lvK').textContent=k;$('lvT').textContent=t;$('lvS').textContent=s;
+  o.classList.toggle('rank',!!rankUp);o.classList.toggle('ach',!!ach);o.classList.remove('out');
   // restart animations
   o.hidden=true;void o.offsetWidth;o.hidden=false;
   try{navigator.vibrate&&navigator.vibrate(rankUp?[40,60,40,60,120]:[30,40,60])}catch(e){}
@@ -1096,7 +1199,7 @@ function celebrate(L,rankUp){
   clearTimeout(celebrate.t);celebrate.t=setTimeout(closeLv,rankUp?7000:5000);
   setTimeout(()=>$('lvGo').focus({preventScroll:true}),300);
 }
-function closeLv(){const o=$('lvup');if(o.hidden||o.classList.contains('out'))return;clearTimeout(celebrate.t);o.classList.add('out');setTimeout(()=>{o.hidden=true;o.classList.remove('out')},380)}
+function closeLv(){const o=$('lvup');if(o.hidden||o.classList.contains('out'))return;clearTimeout(celebrate.t);o.classList.add('out');setTimeout(()=>{o.hidden=true;o.classList.remove('out');if(celebQ.length)setTimeout(()=>showCeleb(celebQ.shift()),250)},380)}
 $('lvup').onclick=closeLv;
 addEventListener('keydown',e=>{if(e.key==='Escape'&&!$('lvup').hidden)closeLv()},true);
 function confetti(cv,n,cols){
@@ -1119,14 +1222,16 @@ function renderLevel(){
   for(const w of workouts){xp+=40;active.add(w.date)}
   const byDay={};for(const h of habits)for(const d of Object.keys(h.days||{}))byDay[d]=(byDay[d]||0)+1;
   if(habits.length)for(const d in byDay)if(byDay[d]>=habits.length)xp+=30;
+  xp+=extraXP();
   let L=1;while(cumXP(L+1)<=xp)L++;const rank=RANKS.filter(r=>L>=r[1]).pop()[0];
+  if(achFirst){achFirst=false;lvlSeen=L;localStorage.setItem('ritual.lvl.v1',L)}
   if(!lvlSeen){lvlSeen=L;localStorage.setItem('ritual.lvl.v1',L)}
   else if(L!==lvlSeen){const up=L>lvlSeen,rk=up&&rankOf(L)!==rankOf(lvlSeen);lvlSeen=L;localStorage.setItem('ritual.lvl.v1',L);if(up)setTimeout(()=>celebrate(L,rk),250)}
   const a=cumXP(L),b=cumXP(L+1),pc=(xp-a)/(b-a)*100,st=streakOf(active,ymd(new Date()));
   renderHSide(L);
-  $('lvl').innerHTML=`<div class="badge">${L}</div><div><b>${rank}</b><small>${xp} XP · ${b-xp} XP to level ${L+1}</small><div class="bar"><i style="width:${pc}%"></i></div><small>+10 XP per habit, +40 per workout, +30 for a perfect day</small></div><div class="sx"><b>${st}</b><small>day streak</small></div>`;
+  $('lvl').innerHTML=`<div class="badge">${L}</div><div><b>${rank}</b><small>${xp} XP · ${b-xp} XP to level ${L+1}</small><div class="bar"><i style="width:${pc}%"></i></div><small>+10 habit · +40 workout · +15 focus session · +20 quest · +50 achievement</small></div><div class="sx"><b>${st}</b><small>day streak</small></div>`;
 }
-function renderHSide(L){
+function renderHSide(L){renderQuests();renderAch();
   const t=ymd(new Date()),days=[...Array(7)].map((_,i)=>addDays(t,i-6)),n=habits.length;
   let tot=0,perfect=0;
   $('hsWk').innerHTML=days.map(d=>{const c=habits.filter(h=>h.days&&h.days[d]).length;tot+=c;if(n&&c>=n)perfect++;const pc=n?c/n*100:0;
@@ -1185,7 +1290,7 @@ function focusTime(){const w=$('tlw');if(!w||!w.clientHeight)return;const todayS
   if(view===todayS){const n=new Date();m=n.getHours()*60+n.getMinutes()}
   else{const b=dayItems(view).filter(i=>i.kind==='block'&&i.start).map(i=>mins(i.start));m=b.length?Math.min(...b):8*60}
   const y=m/1440*$('tl').offsetHeight-w.clientHeight*.3;w.scrollTo({top:Math.max(0,y),behavior:jump==='instant'||calm.matches?'instant':'smooth'});jump=null}
-function renderAll(){renderHead();renderToday();renderCoach();renderCal();renderW();renderBody();renderH();renderJ();stagger=false;if(jump&&sec==='today')requestAnimationFrame(focusTime)}
+function renderAll(){renderHead();renderToday();renderCoach();renderCheckin();renderCal();renderW();renderBody();renderH();renderJ();stagger=false;if(jump&&sec==='today')requestAnimationFrame(focusTime)}
 function show(s){if(!SECS.includes(s))s='today';const was=sec;sec=s;document.body.dataset.sec=s;
   $('secs').style.setProperty('--i',SECS.indexOf(s));
   for(const b of $('secs').children)b.setAttribute('aria-pressed',b.dataset.s===s);
@@ -1218,6 +1323,176 @@ addEventListener('keydown',e=>{
   else if(/^[1-6]$/.test(k))show(SECS[+k-1]);
 });
 
+/* ---------- focus timer ---------- */
+let focusLog=load('ritual.focus.v1',[]);if(!Array.isArray(focusLog))focusLog=[];
+let fz=load('ritual.fz.v1',{});if(!fz||typeof fz!=='object')fz={};fz.len=fz.len||25;fz.goal=fz.goal||120;fz.state=fz.state||'idle';
+const saveFz=()=>store('ritual.fz.v1',fz),saveFL=()=>store('ritual.focus.v1',focusLog);
+const BRK={25:5,50:10,90:15};
+const focusMinsOn=d=>focusLog.filter(f=>f.date===d).reduce((a,f)=>a+f.mins,0);
+const mmss=sec=>{sec=Math.max(0,Math.ceil(sec));return pad(Math.floor(sec/60))+':'+pad(sec%60)};
+const hmin=m=>m>=60?Math.floor(m/60)+'h'+(m%60?' '+(m%60)+'m':''):m+'m';
+function fzLeft(){if(fz.state==='focus'||fz.state==='break')return(fz.endAt-Date.now())/1000;if(fz.state==='paused')return fz.left;return fz.len*60}
+function fzRender(){
+  const o=$('fz'),left=fzLeft(),total=(fz.state==='break'?(fz.blen||5):fz.len)*60,run=fz.state==='focus'||fz.state==='break';
+  o.classList.toggle('brk',fz.state==='break');o.classList.toggle('run',run);
+  $('fzT').textContent=mmss(left);$('fzP').style.strokeDashoffset=628.3*(1-Math.max(0,Math.min(1,left/total)));
+  $('fzK').textContent=fz.state==='break'?'Break':'Focus';
+  $('fzSub').textContent=fz.state==='focus'?'Stay with it':fz.state==='break'?'Stand up, drink water, breathe':fz.state==='paused'?'Paused':'Ready when you are';
+  $('fzGo').textContent=fz.state==='focus'||fz.state==='break'?'Pause':fz.state==='paused'?'Resume':fz.state==='brkready'?'Start '+(fz.blen||5)+' min break':'Start focus';
+  $('fzStop').hidden=fz.state==='idle';$('fzStop').textContent=fz.state==='break'||fz.state==='brkready'?'Skip break':'End';
+  $('fzM').hidden=fz.state!=='idle';$('fzM').style.setProperty('--i',[25,50,90].indexOf(fz.len));for(const b of $('fzM').children)b.setAttribute('aria-pressed',+b.dataset.m===fz.len);
+  if(document.activeElement!==$('fzL'))$('fzL').value=fz.label||'';
+  const t=ymd(new Date()),m=focusMinsOn(t),n=focusLog.filter(f=>f.date===t&&f.full).length;
+  $('fzBar').style.width=Math.min(100,m/fz.goal*100)+'%';$('fzDay').textContent=`${hmin(m)} of ${hmin(fz.goal)} today · ${n} session${n===1?'':'s'}`;
+  const b=$('fzOpen');b.classList.toggle('on',fz.state==='focus'||fz.state==='paused');b.classList.toggle('brk',fz.state==='break'||fz.state==='brkready');
+  $('fzMini').textContent=run||fz.state==='paused'?mmss(left):'Focus';
+  document.title=run?mmss(left)+' · '+(fz.state==='break'?'Break':(fz.label||'Focus')):'Ritual';
+}
+function chime(){try{const C=new (window.AudioContext||window.webkitAudioContext)();[523.25,659.25,783.99].forEach((f,i)=>{const o=C.createOscillator(),g=C.createGain();o.type='sine';o.frequency.value=f;o.connect(g);g.connect(C.destination);const t=C.currentTime+i*.18;g.gain.setValueAtTime(0,t);g.gain.linearRampToValueAtTime(.18,t+.02);g.gain.exponentialRampToValueAtTime(.001,t+1.2);o.start(t);o.stop(t+1.3)})}catch(e){}}
+function notify(body){try{if(Notification.permission==='granted')navigator.serviceWorker?.ready.then(r=>r.showNotification('Ritual',{body,icon:'icon-192.png',tag:'focus'})).catch(()=>new Notification('Ritual',{body}))}catch(e){}}
+function fzLog(mins,full){focusLog.push({id:uid(),date:ymd(new Date()),mins:Math.round(mins),label:(fz.label||'').slice(0,80),full,at:Date.now()});saveFL();renderLevel();renderDaybar()}
+function fzTick(){
+  if(fz.state==='focus'&&fzLeft()<=0){fzLog(fz.len,true);fz.state='brkready';fz.blen=BRK[fz.len]||5;saveFz();chime();notify('Focus session done. +15 XP. Time for a '+fz.blen+' minute break.');toast('Focus session done · +15 XP',null);$('fz').hidden=false}
+  else if(fz.state==='break'&&fzLeft()<=0){fz.state='idle';saveFz();chime();notify('Break over. Ready for the next one?');$('fz').hidden=false}
+  fzRender();
+}
+setInterval(()=>{if(fz.state!=='idle'||!$('fz').hidden)fzTick()},1000);
+function openFocus(label){if(label!=null&&fz.state==='idle'){fz.label=label;saveFz()}
+  if(fz.state==='idle'&&!fz.label){const n=new Date(),m=n.getHours()*60+n.getMinutes(),b=dayItems(ymd(n)).find(i=>i.kind==='block'&&i.start&&i.end&&mins(i.start)<=m&&mins(i.end)>m);if(b)fz.label=b.title}
+  $('fz').hidden=false;fzRender();setTimeout(()=>(fz.state==='idle'&&!fz.label?$('fzL'):$('fzGo')).focus(),50)}
+$('fzOpen').onclick=()=>openFocus();
+$('fzX').onclick=()=>{$('fz').hidden=true};
+$('fzL').oninput=e=>{fz.label=e.target.value;saveFz()};
+$('fzM').onclick=e=>{const m=+e.target.dataset.m;if(m){fz.len=m;saveFz();fzRender()}};
+$('fzGo').onclick=()=>{
+  if(fz.state==='idle'){fz.state='focus';fz.start=Date.now();fz.endAt=Date.now()+fz.len*60000;if('Notification' in window&&Notification.permission==='default')Notification.requestPermission()}
+  else if(fz.state==='focus'||fz.state==='break'){fz.left=fzLeft();fz.prev=fz.state;fz.state='paused'}
+  else if(fz.state==='paused'){fz.state=fz.prev||'focus';fz.endAt=Date.now()+fz.left*1000}
+  else if(fz.state==='brkready'){fz.state='break';fz.endAt=Date.now()+(fz.blen||5)*60000}
+  saveFz();fzRender()};
+$('fzStop').onclick=()=>{
+  if(fz.state==='focus'||(fz.state==='paused'&&fz.prev!=='break')){const done=fz.len*60-fzLeft();if(done>=300){fzLog(done/60,false);toast('Logged '+Math.round(done/60)+' min of focus',null)}}
+  fz.state='idle';saveFz();fzRender()};
+addEventListener('keydown',e=>{if(e.key==='Escape'&&!$('fz').hidden&&$('lvup').hidden)$('fz').hidden=true;
+  if(e.key.toLowerCase()==='f'&&!e.target.closest('input,select,textarea,dialog')&&!e.metaKey&&!e.ctrlKey&&!e.altKey&&$('fz').hidden){e.preventDefault();openFocus()}});
+$('fFocus').onclick=()=>{const t=$('fName').value.trim();closeDlg();setTimeout(()=>openFocus(t),220)};
+
+/* ---------- day chips: focus goal + countdowns ---------- */
+function nextOcc(it,from){if(!it.repeat||it.repeat==='none')return it.date>=from?it.date:null;for(let k=0;k<=400;k++){const x=addDays(from,k);if(onDay(it,x))return x}return null}
+function renderChips(){
+  const t=ymd(new Date());let h='';
+  if(view===t){const m=focusMinsOn(t),pc=Math.min(1,m/fz.goal),C=56.5;h+=`<button class="dchip" id="fzChip" title="Focus today"><svg viewBox="0 0 24 24"><circle class="rt" cx="12" cy="12" r="9"/><circle class="rp" cx="12" cy="12" r="9" stroke-dasharray="${C}" stroke-dashoffset="${C*(1-pc)}"/></svg>Focus <b>${hmin(m)}</b> / ${hmin(fz.goal)}</button>`;
+    const q=questState(t),qd=q.filter(x=>x.done).length;h+=`<button class="dchip" id="qChip"><svg viewBox="0 0 24 24"><circle class="rt" cx="12" cy="12" r="9"/><circle class="rp" cx="12" cy="12" r="9" stroke-dasharray="56.5" stroke-dashoffset="${56.5*(1-qd/3)}"/></svg>Quests <b>${qd}/3</b></button>`}
+  const cds=[...items.values()].filter(i=>i.cd).map(i=>[nextOcc(i,t),i]).filter(x=>x[0]).sort((a,b)=>a[0]<b[0]?-1:1).slice(0,3);
+  for(const[d,i]of cds){const n=Math.round((parse(d)-parse(t))/864e5);h+=`<button class="dchip cd" data-d="${d}" title="${esc(parse(d).toLocaleDateString())}"><b>${n===0?'Today':n}</b>${n===0?'':n===1?' day':' days'} · ${esc(i.title)}</button>`}
+  $('dChips').innerHTML=h;
+}
+$('dChips').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;if(b.id==='fzChip')openFocus();else if(b.id==='qChip')show('habits');else if(b.dataset.d)go(b.dataset.d)});
+
+/* ---------- morning check-in ---------- */
+let checkins=load('ritual.checkin.v1',{});if(!checkins||typeof checkins!=='object')checkins={};
+const saveCI=()=>store('ritual.checkin.v1',checkins);
+let ciDraft=null;
+function renderCheckin(){
+  const t=ymd(new Date()),d=view,el=$('ci');
+  if(d!==t){el.hidden=true;return}el.hidden=false;
+  const b=body[d]||{},j=journal[d]||{},done=!!checkins[d];
+  if(!ciDraft||ciDraft.d!==d)ciDraft={d,sl:b.sleep??profile.sleepGoal??8,en:b.energy||0,mo:j.mood||''};
+  el.classList.toggle('done',done&&!ciDraft.edit);$('ciEdit').hidden=!done||ciDraft.edit;
+  const h=new Date().getHours();$('ciT').textContent=done?'Checked in':h<12?'Morning check-in':h<18?'Afternoon check-in':'Evening check-in';
+  $('ciS').textContent=done?`${b.sleep??'–'} h sleep · energy ${b.energy||'–'}/5${j.mood?' · '+j.mood:''}`:'How did you sleep, and how do you feel?';
+  $('ciSl').textContent=ciDraft.sl;
+  for(const x of $('ciE').children)x.setAttribute('aria-pressed',+x.dataset.v===ciDraft.en);
+  for(const x of $('ciM').children)x.setAttribute('aria-pressed',x.dataset.v===ciDraft.mo);
+  $('ciGo').textContent=done?'Save':'Check in · +5 XP';
+}
+$('ci').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;
+  if(b.dataset.sl){ciDraft.sl=Math.max(0,Math.min(14,+(ciDraft.sl+ +b.dataset.sl).toFixed(2)));renderCheckin()}
+  else if(b.parentElement.id==='ciE'){ciDraft.en=+b.dataset.v;renderCheckin()}
+  else if(b.parentElement.id==='ciM'){ciDraft.mo=b.dataset.v;renderCheckin()}
+  else if(b.id==='ciEdit'){ciDraft.edit=true;renderCheckin()}
+  else if(b.id==='ciGo'){const d=ciDraft.d,first=!checkins[d];const o={...(body[d]||{})};o.sleep=ciDraft.sl;if(ciDraft.en)o.energy=ciDraft.en;body[d]=o;saveB();
+    if(ciDraft.mo){journal[d]={...(journal[d]||{p:['','',''],text:''}),mood:ciDraft.mo};saveJ()}
+    checkins[d]=true;saveCI();ciDraft.edit=false;if(first){xpFloat(b,'+5 XP');toast('Checked in. Have a good day.',null)}renderCheckin();renderLevel();renderBody();renderJ()}});
+
+function renderInsights(){
+  const days=Object.keys(body).filter(d=>body[d].energy).sort(),n=days.length,need=5;
+  if(n<need){$('bIns').innerHTML=`<p class="empty">Check in on ${need-n} more day${need-n===1?'':'s'} to unlock insights about what gives you energy. (${n}/${need})</p><div class="bar" style="margin-top:8px"><i style="width:${n/need*100}%"></i></div>`;return}
+  const avg=a=>a.reduce((x,y)=>x+y,0)/a.length,E=d=>body[d].energy,out=[];
+  const wd=new Set(workouts.map(w=>w.date)),A=days.filter(d=>wd.has(d)).map(E),B=days.filter(d=>!wd.has(d)).map(E);
+  if(A.length>=2&&B.length>=2){const df=avg(A)-avg(B);out.push([(df>=0?'+':'')+df.toFixed(1),df>=0.2?'More energy on days you work out. Keep training.':df<=-0.2?'Less energy on workout days. Try training later, or eat more before.':'Your energy is about the same on workout days and rest days.'])}
+  const sg=profile.sleepGoal||8,S1=days.filter(d=>(body[d].sleep??0)>=sg).map(E),S2=days.filter(d=>body[d].sleep!=null&&body[d].sleep<sg).map(E);
+  if(S1.length>=2&&S2.length>=2){const df=avg(S1)-avg(S2);out.push([(df>=0?'+':'')+df.toFixed(1),df>=0.2?`Energy is higher after ${sg}+ hours of sleep. Protect your bedtime.`:`Sleep under ${sg} h doesn't seem to hurt your energy much yet.`])}
+  const fd=new Set(focusLog.map(f=>f.date)),F1=days.filter(d=>fd.has(d)).map(E);
+  const W=[0,1,2,3,4,5,6].map(w=>days.filter(d=>parse(d).getDay()===w).map(E)).map((a,w)=>[w,a.length?avg(a):null]).filter(x=>x[1]!=null&&days.filter(d=>parse(d).getDay()===x[0]).length>=2).sort((a,b)=>b[1]-a[1]);
+  if(W.length>=2)out.push([W[0][1].toFixed(1),`${new Date(2024,0,7+W[0][0]).toLocaleDateString(undefined,{weekday:'long'})}s are your best days for energy. Put hard tasks there.`]);
+  const last7=days.slice(-7).map(E);out.push([avg(last7).toFixed(1),`Your average energy over your last ${last7.length} check-ins, out of 5.`]);
+  if(F1.length>=2)out.push([F1.length+'',`Days with focus sessions and check-ins. Average energy on those days: ${avg(F1).toFixed(1)}.`]);
+  $('bIns').innerHTML='<ul class="ins">'+out.slice(0,4).map(([b,t],i)=>`<li style="animation-delay:${i*60}ms"><b>${b}</b><span>${esc(t)}</span></li>`).join('')+'</ul>';
+}
+
+/* ---------- daily quests ---------- */
+const QPOOL=[
+ ['Do 50 push-ups through the day'],['Read 10 pages of a book'],['Walk 6,000 steps'],['No sugary drinks today'],['Drink a glass of water right after waking'],
+ ['Stretch for 10 minutes'],['Message someone you care about'],['Tidy your room for 10 minutes'],['No phone for 30 minutes after waking'],['Finish your shower with 30 s of cold water'],
+ ['Learn one new thing and tell someone'],['Do 2 focus sessions','focus2'],['Eat a fruit and a vegetable'],['Get outside for 15 minutes of daylight'],['Write 3 things you are grateful for'],
+ ['Plan tomorrow before bed','plan'],['Hit your protein goal','protein'],['Do 100 squats through the day'],['Hold a plank for 2 minutes in total'],['Give someone a genuine compliment'],
+ ['Spend 20 minutes practising a skill'],['No junk food today'],['Clear 3 tasks off your list','tasks3'],['Hit your water goal','water'],['Do 1 focus session before noon','focusam']];
+let quests=load('ritual.quests.v1',{});if(!quests||typeof quests!=='object')quests={};
+const saveQ=()=>store('ritual.quests.v1',quests);
+function qPick(d){let h=0;for(const ch of d+'ritual')h=(h*31+ch.charCodeAt(0))>>>0;const idx=[];while(idx.length<3){h=(h*1103515245+12345)>>>0;const i=h%QPOOL.length;if(!idx.includes(i))idx.push(i)}return idx}
+function qAuto(k,d){
+  if(k==='focus2')return focusLog.filter(f=>f.date===d&&f.full).length>=2;
+  if(k==='focusam')return focusLog.some(f=>f.date===d&&f.full&&new Date(f.at).getHours()<12);
+  if(k==='plan')return dayItems(addDays(d,1)).some(i=>!i.repeat||i.repeat==='none');
+  if(k==='protein')return !!(body[d]?.prot&&body[d].prot>=(profile.proteinGoal||120));
+  if(k==='water')return (body[d]?.water||0)>=(profile.waterGoal||8);
+  if(k==='tasks3')return dayItems(d).filter(i=>isDone(i,d)).length>=3;
+  return false}
+function questState(d){return qPick(d).map(i=>{const[t,auto]=QPOOL[i];return{i,t,auto,done:auto?qAuto(auto,d):!!(quests[d]&&quests[d].includes(i))}})}
+function renderQuests(){const t=ymd(new Date()),q=questState(t),n=q.filter(x=>x.done).length;
+  $('qsN').textContent=`${n}/3 · resets at midnight`;
+  $('qsL').innerHTML=q.map(x=>`<li class="${x.done?'dn':''}"><input type="checkbox" data-q="${x.i}" ${x.done?'checked':''} ${x.auto?'disabled':''} aria-label="${esc(x.t)}"><span>${esc(x.t)}${x.auto?'<small class="auto">Ticks itself when you do it</small>':''}</span><small>+20 XP</small></li>`).join('')+`<li style="border:0;padding:0"><p class="qbonus ${n===3?'on':''}">${n===3?'All 3 done. +30 XP bonus earned.':'Finish all 3 for a +30 XP bonus.'}</p></li>`}
+$('qsL').addEventListener('change',e=>{const i=+e.target.dataset.q,t=ymd(new Date());if(isNaN(i))return;const a=new Set(quests[t]||[]);if(e.target.checked){a.add(i);xpFloat(e.target,'+20 XP')}else a.delete(i);quests[t]=[...a];saveQ();renderLevel();renderChips()});
+
+/* ---------- achievements ---------- */
+const ACH=[
+ ['first','First step','Tick your first habit','1'],['s3','On a roll','Reach a 3-day streak','3d'],['s7','One week strong','Reach a 7-day streak','7d'],['s30','Unstoppable','Reach a 30-day streak','30d'],
+ ['w1','First sweat','Log your first workout','W'],['w10','Ten down','Log 10 workouts','W10'],['w50','Machine','Log 50 workouts','W50'],
+ ['f1','Deep work','Finish a focus session','F'],['f10','In the zone','Finish 10 focus sessions','F10'],['fh10','Ten hours deep','Focus for 10 hours in total','10h'],
+ ['j1','Dear diary','Write your first journal entry','J'],['j7','Reflective','Write 7 journal entries','J7'],
+ ['c1','Checked in','Do your first check-in','C'],['c7','Self-aware','Check in on 7 days','C7'],
+ ['p1','Perfect day','Tick every habit in one day','P'],['p5','Perfectionist','Have 5 perfect days','P5'],
+ ['plan','Ahead of time','Plan a day before it happens','→'],['plan7','Architect','Have plans on 7 future days','7→'],
+ ['t25','Getting it done','Complete 25 tasks or blocks','25'],['t100','Closer','Complete 100 tasks or blocks','100'],
+ ['h7','Hydrated','Hit your water goal on 7 days','H₂O'],['q1','Quest starter','Complete a daily quest','Q'],['q3','Clean sweep','Complete all 3 quests in a day','Q3']];
+let achGot=load('ritual.ach.v1',null);let achFirst=false;if(!achGot||typeof achGot!=='object'){achGot={};achFirst=true}
+const saveAch=()=>store('ritual.ach.v1',achGot);
+function achStats(){const t=ymd(new Date()),S={};
+  const active=new Set();let ticks=0;const byDay={};for(const h of habits)for(const d of Object.keys(h.days||{})){ticks++;active.add(d);byDay[d]=(byDay[d]||0)+1}
+  for(const w of workouts)active.add(w.date);
+  S.ticks=ticks;S.perfect=habits.length?Object.values(byDay).filter(c=>c>=habits.length).length:0;
+  let best=0,run=0,prev=null;for(const d of [...active].sort()){run=prev&&addDays(prev,1)===d?run+1:1;best=Math.max(best,run);prev=d}S.streak=best;
+  S.workouts=workouts.length;const ff=focusLog.filter(f=>f.full);S.focus=ff.length;S.focusMin=focusLog.reduce((a,f)=>a+f.mins,0);
+  S.journal=Object.values(journal).filter(j=>j.text||(j.p||[]).some(Boolean)).length;S.checkins=Object.keys(checkins).length;
+  const all=[...items.values()];S.ahead=all.some(i=>i.created>1e12&&ymd(new Date(i.created))<i.date);
+  S.futureDays=new Set(all.filter(i=>(!i.repeat||i.repeat==='none')&&i.date>t).map(i=>i.date)).size;
+  S.done=all.reduce((a,i)=>a+(i.repeat&&i.repeat!=='none'?Object.keys(i.doneOn||{}).length:i.done?1:0),0);
+  S.water=Object.values(body).filter(b=>(b.water||0)>=(profile.waterGoal||8)).length;
+  let qd=0,qa=0;for(const d of Object.keys(quests)){const n=(quests[d]||[]).length;qd+=n;if(n>=3)qa++}
+  const tq=questState(t).filter(x=>x.done).length;S.quests=qd+(questState(t).filter(x=>x.done&&x.auto).length);S.qall=qa+(tq>=3&&(quests[t]||[]).length<3?1:0);
+  return S}
+function achEarned(S){const g={first:S.ticks>=1,s3:S.streak>=3,s7:S.streak>=7,s30:S.streak>=30,w1:S.workouts>=1,w10:S.workouts>=10,w50:S.workouts>=50,f1:S.focus>=1,f10:S.focus>=10,fh10:S.focusMin>=600,j1:S.journal>=1,j7:S.journal>=7,c1:S.checkins>=1,c7:S.checkins>=7,p1:S.perfect>=1,p5:S.perfect>=5,plan:S.ahead,plan7:S.futureDays>=7,t25:S.done>=25,t100:S.done>=100,h7:S.water>=7,q1:S.quests>=1,q3:S.qall>=1};return ACH.filter(a=>g[a[0]]).map(a=>a[0])}
+let achNew=new Set();
+function checkAch(){const e=achEarned(achStats());let ch=false;
+  for(const id of e)if(!achGot[id]){achGot[id]=ymd(new Date());ch=true;if(!achFirst){achNew.add(id);const a=ACH.find(x=>x[0]===id);setTimeout(()=>showCeleb({n:a[3],k:'Achievement unlocked',t:a[1],s:a[2]+'. +50 XP',c:'#b8901f',c2:'#dcb84a',ach:true}),400)}}
+  if(ch)saveAch()}
+function extraXP(){checkAch();let x=0;x+=focusLog.filter(f=>f.full).length*15;x+=Object.keys(checkins).length*5;
+  const S=achStats();x+=S.quests*20+S.qall*30;x+=Object.keys(achGot).length*50;return x}
+function renderAch(){const n=Object.keys(achGot).length;$('acN').textContent=`${n} of ${ACH.length}`;
+  $('acG').innerHTML=ACH.map(([id,nm,ds,g])=>`<button class="${achGot[id]?'':'lk'}${achNew.has(id)?' nw':''}" data-a="${id}" title="${esc(nm+': '+ds)}"><i>${esc(g)}</i><small>${esc(nm)}</small></button>`).join('');achNew.clear()}
+$('acG').addEventListener('click',e=>{const b=e.target.closest('button[data-a]');if(!b)return;const a=ACH.find(x=>x[0]===b.dataset.a);if(achGot[a[0]])showCeleb({n:a[3],k:'Achievement',t:a[1],s:a[2]+'. Unlocked '+parse(achGot[a[0]]).toLocaleDateString(undefined,{month:'short',day:'numeric'})+'.',c:'#b8901f',c2:'#dcb84a',ach:true});else toast('Locked: '+a[2],null)});
+
 /* ---------- coach: suggestions for the day ---------- */
 let coach=load('ritual.coach.v1',{});if(!coach||typeof coach!=='object')coach={};coach.skip=coach.skip||{};coach.wake=coach.wake||'07:00';
 const saveCo=()=>store('ritual.coach.v1',coach);
@@ -1241,6 +1516,7 @@ function suggest(d){
   else if(!w&&!logged)add('stretch','Rest day: 10 minute stretch','Recovery helps you come back stronger',mins(routine.time||'18:00'),10,'health');
   // habits not covered above
   for(const h of habits){if(h.days&&h.days[d])continue;if(/water|sleep|breakfast|lunch|dinner|protein|journal/i.test(h.name))continue;add('habit-'+h.id,h.name,'One of your daily habits',null,0,'personal')}
+  if(focusMinsOn(d)<fz.goal)add('focus','Focus session: '+fz.len+' min','Your daily focus goal is '+hmin(fz.goal)+'. Press F to start one',Math.max(W+120,10*60),fz.len,'focus');
   add('journal','Journal: top 3 for tomorrow','Two minutes to set up tomorrow',bed-60,15,'focus');
   add('sleep',`Wind down, lights out at ${fmtT(hm(bed))}`,`Phone away. That gets you ${sg} h before ${fmtT(coach.wake)}`,bed-30,30,'personal');
   let r=out;if(d===ymd(new Date())){const n=new Date(),nm=n.getHours()*60+n.getMinutes();r=out.filter(x=>!x.start||mins(x.start)+(x.end?Math.max(mins(x.end)-mins(x.start),0):0)>=nm)}
@@ -1340,7 +1616,7 @@ $('cqa').addEventListener('submit',e=>{e.preventDefault();let t=$('cqText').valu
   persist({id:uid(),kind:'task',title:t.slice(0,120),date:cSel,start,end:'',cat:'personal',repeat:'none',done:false,created:Date.now()});$('cqText').value=''});
 
 /* ---------- backup / restore ---------- */
-$('bk').onclick=()=>{const data={app:'ritual',v:5,items:[...items.values()],workouts,habits,journal,body,profile,routine,coach};const blob=new Blob([JSON.stringify(data,null,1)],{type:'application/json'});const a=document.createElement('a');a.href=URL.createObjectURL(blob);a.download='ritual-backup-'+ymd(new Date())+'.json';a.click();setTimeout(()=>URL.revokeObjectURL(a.href),5000)};
+$('bk').onclick=()=>{const data={app:'ritual',v:6,items:[...items.values()],workouts,habits,journal,body,profile,routine,coach,focusLog,checkins,quests,achGot};const blob=new Blob([JSON.stringify(data,null,1)],{type:'application/json'});const a=document.createElement('a');a.href=URL.createObjectURL(blob);a.download='ritual-backup-'+ymd(new Date())+'.json';a.click();setTimeout(()=>URL.revokeObjectURL(a.href),5000)};
 $('rs').onclick=()=>$('rsf').click();
 $('rsf').onchange=async e=>{const f=e.target.files[0];if(!f)return;try{let d=JSON.parse(await f.text());if(Array.isArray(d))d={items:d};if(!d||typeof d!=='object')throw 0;let n=0;
   for(const it of d.items||[])if(it&&it.id&&it.title){items.set(it.id,it);n++}
@@ -1350,6 +1626,10 @@ $('rsf').onchange=async e=>{const f=e.target.files[0];if(!f)return;try{let d=JSO
   if(d.body&&typeof d.body==='object')for(const[k,v]of Object.entries(d.body))if(/^\d{4}-\d\d-\d\d$/.test(k)&&v&&typeof v==='object'){body[k]={...(body[k]||{}),...v};n++}
   if(d.profile&&typeof d.profile==='object'){for(const k of Object.keys(PDEF))if(d.profile[k]!==undefined)profile[k]=numv(d.profile[k]);n++}
   if(d.routine&&typeof d.routine==='object'&&d.routine.days){routine={...RDEF,...d.routine,days:{...RDEF.days,...d.routine.days}};saveR()}
+  if(Array.isArray(d.focusLog)){const ids=new Set(focusLog.map(f=>f.id));for(const f of d.focusLog)if(f&&f.id&&!ids.has(f.id))focusLog.push(f);saveFL()}
+  if(d.checkins&&typeof d.checkins==='object'){Object.assign(checkins,d.checkins);saveCI()}
+  if(d.quests&&typeof d.quests==='object'){Object.assign(quests,d.quests);saveQ()}
+  if(d.achGot&&typeof d.achGot==='object'){achGot={...d.achGot,...achGot};saveAch()}
   if(d.coach&&typeof d.coach==='object'){coach={...coach,...d.coach,skip:{...coach.skip,...(d.coach.skip||{})}};saveCo()}
   saveB();saveP();
   saveItems();saveW();saveH();saveJ();stagger=true;renderAll();$('status').textContent='Restored '+n+' entries.'}catch{$('status').textContent='That file is not a Ritual backup.'}e.target.value=''};
