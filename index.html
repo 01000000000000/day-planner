@@ -1446,6 +1446,7 @@ $('title').addEventListener('click',()=>{const p=$('pick');try{p.showPicker()}ca
  V.addEventListener('touchstart',e=>{if(sec!=='today'||e.touches.length>1||e.target.closest('input,textarea,button,.blk,dialog')){ok=false;return}ok=true;sx=e.touches[0].clientX;sy=e.touches[0].clientY},{passive:true});
  V.addEventListener('touchend',e=>{if(!ok)return;ok=false;const dx=e.changedTouches[0].clientX-sx,dy=e.changedTouches[0].clientY-sy;if(Math.abs(dx)>70&&Math.abs(dx)>Math.abs(dy)*1.6)go(addDays(view,dx<0?1:-1))},{passive:true});}
 
+try{navigator.storage&&navigator.storage.persist&&navigator.storage.persist()}catch(e){}
 /* ---------- focus timer ---------- */
 let focusLog=load('ritual.focus.v1',[]);if(!Array.isArray(focusLog))focusLog=[];
 let fz=load('ritual.fz.v1',{});if(!fz||typeof fz!=='object')fz={};fz.len=fz.len||25;fz.goal=fz.goal||120;fz.state=fz.state||'idle';
