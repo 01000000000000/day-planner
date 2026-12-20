@@ -345,14 +345,14 @@ details.more summary::-webkit-details-marker{display:none}
 .qs .auto{font-size:11px;color:var(--mut);display:block;text-decoration:none!important}
 .qbonus{margin:8px 0 0;font-size:12.5px;color:var(--mut)}.qbonus.on{color:var(--wine)}
 /* achievements */
-.ach{display:grid;grid-template-columns:repeat(auto-fill,minmax(70px,1fr));gap:12px 8px;margin-top:12px}
-.ach button{display:flex;flex-direction:column;align-items:center;gap:6px;min-height:0;padding:4px 0;border-radius:12px;text-align:center}
-.ach button:hover{background:var(--soft)}
-.ach i{width:46px;height:46px;border-radius:50%;display:grid;place-items:center;font:600 13px Jost,sans-serif;font-style:normal;color:#b8901f;background:radial-gradient(circle at 35% 30%,#fff,#fbf4e4);border:1.5px solid #dcb84a;box-shadow:0 4px 14px -6px rgba(184,144,31,.6)}
-.ach small{font-size:10.5px;line-height:1.2;color:var(--navy)}
-.ach .lk i{color:#c4c0b8;background:var(--soft);border:1.5px dashed #d8d2c8;box-shadow:none}
-.ach .lk small{color:var(--mut)}
-.ach .nw i{animation:achNew 1.2s cubic-bezier(.2,1.6,.4,1)}
+.achg{display:grid;grid-template-columns:repeat(auto-fill,minmax(70px,1fr));gap:12px 8px;margin-top:12px}
+.achg button{display:flex;flex-direction:column;align-items:center;gap:6px;min-height:0;padding:4px 0;border-radius:12px;text-align:center}
+.achg button:hover{background:var(--soft)}
+.achg i{width:46px;height:46px;border-radius:50%;display:grid;place-items:center;font:600 13px Jost,sans-serif;font-style:normal;color:#b8901f;background:radial-gradient(circle at 35% 30%,#fff,#fbf4e4);border:1.5px solid #dcb84a;box-shadow:0 4px 14px -6px rgba(184,144,31,.6)}
+.achg small{font-size:10.5px;line-height:1.2;color:var(--navy)}
+.achg .lk i{color:#c4c0b8;background:var(--soft);border:1.5px dashed #d8d2c8;box-shadow:none}
+.achg .lk small{color:var(--mut)}
+.achg .nw i{animation:achNew 1.2s cubic-bezier(.2,1.6,.4,1)}
 @keyframes achNew{0%{transform:scale(0) rotate(-180deg)}100%{transform:none}}
 #lvup.ach .lvbadge span{font-size:44px}
 
@@ -731,7 +731,7 @@ dialog.closing::backdrop{animation:fade .22s ease-in reverse forwards}
   </div>
   <div class="sside">
     <div class="card"><h2>Today's quests <small id="qsN"></small></h2><ul class="qs" id="qsL"></ul></div>
-    <div class="card"><h2>Achievements <small id="acN"></small></h2><div class="ach" id="acG"></div></div>
+    <div class="card"><h2>Achievements <small id="acN"></small></h2><div class="achg" id="acG"></div></div>
     <div class="card"><h2>Last 7 days <small id="hsPc"></small></h2><div class="wk" id="hsWk"></div><div class="kpis" id="hsK"></div></div>
     <div class="card"><h2>Longest streaks</h2><ul class="tops" id="hsTop"></ul></div>
     <div class="card"><h2>Rank path <small>Level up to climb</small></h2><ul class="ranks" id="hsR"></ul></div>
