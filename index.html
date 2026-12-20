@@ -242,8 +242,9 @@ details.more summary::-webkit-details-marker{display:none}
 .lvl b{font:500 20px Jost,sans-serif;color:var(--navy)}
 .lvl small{display:block;color:var(--mut);font-size:12px;margin-top:2px}
 .lvl .bar{margin-top:8px}
-.lvl .sx{text-align:right}
-.lvl .sx b{font-size:26px;color:var(--wine)}
+.lvl .sx{text-align:center}
+.lvl .sx b{font-size:26px;color:var(--wine);display:block;line-height:1}
+.lvl .sx small{margin-top:8px}
 /* routine & library */
 .rt{display:grid;gap:6px}
 .rt label{display:grid;grid-template-columns:48px minmax(0,1fr);align-items:center;gap:10px;font-size:13px;color:var(--mut)}
@@ -281,7 +282,7 @@ details.more summary::-webkit-details-marker{display:none}
 .daybar p b{color:var(--wine);font-weight:500}
 .daybar .tiny{min-height:36px;font-size:13px}
 [hidden]{display:none!important}
-.ghost,.tiny,.btn,.pri,.fzbtn,.dchip,.sa,.sx,.cnav button,.foot button,.cichips button,.cisl button,.moods button{display:inline-flex;align-items:center;justify-content:center;line-height:1.1;text-align:center}
+.ghost,.tiny,.btn,.pri,.fzbtn,.dchip,.col .sa,.col .sx,.cnav button,.foot button,.cichips button,.cisl button,.moods button{display:inline-flex;align-items:center;justify-content:center;line-height:1.1;text-align:center}
 #secs,.prog{margin-left:clamp(16px,3vw,36px);margin-right:clamp(16px,3vw,36px);flex:none}
 #secs{width:calc(100% - 2*clamp(16px,3vw,36px))}
 /* phone layout */
